@@ -1,5 +1,5 @@
 ﻿# Puts an update that was already downloaded in place. The Windows app runs this before it starts.
-# When something fails, the version from before is put back.
+# When something fails, the version from before is put back, and it is not tried again by itself.
 $ErrorActionPreference = 'Stop'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
 $Host.UI.RawUI.WindowTitle = 'Youtube Create'

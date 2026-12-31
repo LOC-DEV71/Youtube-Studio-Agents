@@ -309,3 +309,4 @@ App hỏi GitHub vài lần mỗi ngày, tải sẵn, rồi thay vào lần mở
 Tải bản mới => Download the new version
 Kiểm tra ngay => Check now
 Xem trên GitHub => View on GitHub
+Có bản mới => New version available
