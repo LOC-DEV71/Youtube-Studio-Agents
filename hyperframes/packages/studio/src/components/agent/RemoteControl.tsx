@@ -8,6 +8,7 @@ import { useDialogBehavior } from "../ui/useDialogBehavior";
 import { messageOf } from "./agentStore";
 import { openFilmName } from "./filmActions";
 import { NAV_BUTTON } from "./navStyle";
+import { RemoteChoices } from "./RemoteChoices";
 import { refreshRemote, remoteAct, startRemoteHands, useExporting, useRemote } from "./remoteHands";
 
 const QUIET = 4;
@@ -110,7 +111,7 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
           <IconButton aria-label="Đóng" icon={<X size={16} />} onClick={requestClose} />
         </header>
         {status && !status.ready ? (
-          <p className="text-step-13 text-text-1">Máy này chưa cài đường nối ra ngoài.</p>
+          <RemoteChoices />
         ) : (
           <>
             <div className="flex items-center gap-3">
@@ -124,6 +125,11 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
                 onCommit={(on) => void flip(on)}
               />
             </div>
+            {status?.on && status.changing && (
+              <p className="text-step-12 text-text-1">
+                Địa chỉ đổi mỗi lần mở app, nên lần sau cần quét mã lại.
+              </p>
+            )}
             <p className="text-step-12 text-text-2">
               Điện thoại nhắn được trợ lý, mở phim và đoạn chat, xem tiến độ xuất. Phim và tin nhắn
               vẫn nằm trong máy này; máy phải bật và app phải mở.

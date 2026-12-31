@@ -396,7 +396,7 @@
     if (place === "lock" && name === "state")
       return { enabled: false, face: false, recovery: null, unlocked: true };
     if (place === "remote" && name === "state")
-      return { on: false, ready: true, linked: false, devices: [] };
+      return { on: false, ready: false, changing: true, linked: false, devices: [] };
     if (place === "chats" && method === "DELETE")
       return (
         chats.splice(

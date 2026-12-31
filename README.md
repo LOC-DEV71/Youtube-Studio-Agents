@@ -143,7 +143,7 @@ Keys are entered on the app's **Settings** page; there is no code to edit. Every
 
 The guide has the [Google steps in full](GUIDE.md#connect-google-drive-and-youtube).
 
-**Remote control** needs your own server with SSH and an HTTPS domain. You have to set it up yourself; there is no guide for it yet.
+**Remote control** is free with Cloudflare and needs no account. Run `winget install --id Cloudflare.cloudflared`, then press **Remote control** (*Điều khiển từ xa*) in the sidebar, turn it on and scan the code with your phone. [How it works](GUIDE.md#remote-control)
 
 ### Privacy
 

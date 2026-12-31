@@ -10,6 +10,7 @@ Cách cài nằm trong [README](README.vi.md). Trang này nói cách dùng app h
 - [Làm phim trong Studio](#làm-phim-trong-studio)
 - [Lưu phim lên Drive và dọn máy](#lưu-phim-lên-drive-và-dọn-máy)
 - [Kết nối Google Drive và YouTube](#kết-nối-google-drive-và-youtube)
+- [Điều khiển từ xa](#điều-khiển-từ-xa)
 - [Khóa app](#khóa-app)
 - [Các thư mục](#các-thư-mục)
 - [Trước khi đăng video](#trước-khi-đăng-video)
@@ -76,6 +77,19 @@ Làm một lần, dùng chung cho cả hai:
 6. Mở **Cài đặt → YouTube**, thêm từng kênh và tích đủ các ô Google hỏi.
 
 App chỉ thấy các file do chính nó đưa lên Drive, và chỉ có quyền đọc số liệu YouTube.
+
+## Điều khiển từ xa
+
+Nhắn AI, mở phim và xem tiến độ xuất từ điện thoại. Phim và đoạn chat vẫn nằm trong máy; máy phải bật và app phải mở.
+
+1. Mở PowerShell, chạy `winget install --id Cloudflare.cloudflared`. Chọn **Yes** khi Windows hỏi.
+2. Trong app, bấm **Điều khiển từ xa** ở thanh bên rồi bật lên. Chờ khoảng nửa phút để nối.
+3. Bấm **Ghép điện thoại** rồi quét mã bằng camera. Mã dùng một lần, trong 5 phút. Đừng gửi cho người khác, vì điện thoại đã ghép ra lệnh được như bạn ngồi trước máy.
+
+App tự chạy `cloudflared`, không cần tài khoản Cloudflare. Địa chỉ đổi mỗi lần mở app nên lúc đó cần quét mã mới. Dữ liệu gửi qua lại sẽ đi qua máy chủ của Cloudflare.
+
+> [!WARNING]
+> Đừng tự chạy `cloudflared` với cổng 5190. Đó là cả app, có phim và file của bạn. App chỉ mở một cửa riêng cho điện thoại ở cổng 5196, máy chưa ghép thì không vào được.
 
 ## Khóa app
 

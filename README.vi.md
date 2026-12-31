@@ -140,7 +140,7 @@ Mọi khóa được nhập trong trang **Cài đặt** của app, không cần 
 
 Các bước chi tiết cho Google nằm trong [HUONG-DAN.md](HUONG-DAN.md#kết-nối-google-drive-và-youtube).
 
-**Điều khiển từ xa** cần một máy chủ riêng có SSH và tên miền HTTPS. Phần này phải tự cài, chưa có hướng dẫn.
+**Điều khiển từ xa** dùng miễn phí với Cloudflare, không cần tài khoản. Chạy `winget install --id Cloudflare.cloudflared`, bấm **Điều khiển từ xa** ở thanh bên, bật lên rồi quét mã bằng điện thoại. [Cách hoạt động](HUONG-DAN.md#điều-khiển-từ-xa)
 
 ### Quyền riêng tư
 

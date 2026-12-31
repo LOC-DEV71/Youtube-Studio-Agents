@@ -305,28 +305,53 @@ function door(text, canPair = false) {
   $("door-pair").hidden = !canPair;
 }
 
-function listen() {
-  line?.close();
-  line = new EventSource("/live");
-  line.onmessage = ({ data }) => {
-    $("door").hidden = true;
-    const first = $("app").hidden;
-    $("app").hidden = false;
-    hear(JSON.parse(data));
-    if (first) $("talk").scrollTop = $("talk").scrollHeight;
+/** Read by hand instead of with EventSource, which can only GET: Cloudflare holds that back. */
+async function listen() {
+  line?.abort();
+  const mine = new AbortController();
+  line = mine;
+  let quiet;
+  // The computer says something every 20 seconds, so a longer silence is a dead line.
+  const alive = () => {
+    clearTimeout(quiet);
+    quiet = setTimeout(() => mine.abort(), 50_000);
   };
-  line.onerror = () => {
-    $("state").textContent = "Mất kết nối, đang nối lại…";
-    // The browser tries again by itself unless the answer was a refusal.
-    if (line.readyState === EventSource.CLOSED) setTimeout(enter, 3000);
-  };
+  try {
+    alive();
+    const answer = await fetch("/live", { method: "POST", signal: mine.signal });
+    if (!answer.ok) throw new Error("refused");
+    const reader = answer.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done || line !== mine) break;
+      alive();
+      const parts = (buffer + value).split("\n\n");
+      buffer = parts.pop();
+      for (const part of parts) {
+        if (!part.startsWith("data: ")) continue;
+        $("door").hidden = true;
+        const first = $("app").hidden;
+        $("app").hidden = false;
+        hear(JSON.parse(part.slice(6)));
+        if (first) $("talk").scrollTop = $("talk").scrollHeight;
+      }
+    }
+  } catch {
+    // Said below, whatever ended it.
+  }
+  clearTimeout(quiet);
+  if (line !== mine) return;
+  mine.abort();
+  $("state").textContent = "Mất kết nối, đang nối lại…";
+  setTimeout(() => line === mine && enter(), 3000);
 }
 
 async function enter() {
-  line?.close();
+  line?.abort();
   try {
     await call("/me");
-    listen();
+    void listen();
   } catch (error) {
     if (error.code !== 401) {
       door(`${error.message} Đang thử lại…`);

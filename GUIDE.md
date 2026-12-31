@@ -8,6 +8,7 @@ For installation, see the [README](README.md). This page covers everyday use. Vi
 - [Making a film in Studio](#making-a-film-in-studio)
 - [Back up to Drive and free disk space](#back-up-to-drive-and-free-disk-space)
 - [Connect Google Drive and YouTube](#connect-google-drive-and-youtube)
+- [Remote control](#remote-control)
 - [App lock](#app-lock)
 - [Folders](#folders)
 - [Before you publish a video](#before-you-publish-a-video)
@@ -76,6 +77,19 @@ You do this once for both:
 6. Open **Settings → YouTube**, add each channel and tick every box Google shows.
 
 On Drive, the app can see only the files it uploaded itself. On YouTube, it can only read figures.
+
+## Remote control
+
+Message the AI, open films and follow exports from your phone. Films and chats stay on your PC, which has to be on with the app open.
+
+1. Open PowerShell and run `winget install --id Cloudflare.cloudflared`. Choose **Yes** when Windows asks.
+2. In the app, press **Remote control** (*Điều khiển từ xa*) in the sidebar and turn it on. Connecting takes about half a minute.
+3. Press **Pair a phone** (*Ghép điện thoại*) and scan the code with your phone's camera. A code works once, for 5 minutes. Do not share it: a paired phone can give orders as if you were at the PC.
+
+The app runs `cloudflared` itself, so no Cloudflare account is needed. The address changes each time the app starts, so scan a new code then. The traffic passes through Cloudflare's servers.
+
+> [!WARNING]
+> Do not run `cloudflared` on port 5190 yourself. That is the whole app, with your films and files. The app opens only a separate door for phones, on port 5196, which refuses anyone who has not paired.
 
 ## App lock
 

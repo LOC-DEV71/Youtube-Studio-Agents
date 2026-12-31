@@ -1,6 +1,6 @@
 /**
  * The person's phone as a second screen of the app. The phone's page is served from this computer
- * through a tunnel to the person's own server, which only passes it on and keeps nothing.
+ * through a tunnel: to the person's own server, or else to Cloudflare. Either only passes it on.
  * The open window does what the phone asks, so both always show the same chats and films.
  */
 import { createHash, randomBytes, randomUUID } from "node:crypto";
@@ -18,6 +18,7 @@ import { join, resolve } from "node:path";
 import { listFilms } from "./vite.agent.films";
 import { CHAT_ID, VIDEO, listChats, listVideos, sendVideo } from "./vite.agent.library";
 import type { JobInfo } from "./vite.agent.job";
+import { findCloudflared, startQuick } from "./vite.agent.quick";
 import { startTunnel, type Bridge } from "./vite.agent.tunnel";
 
 const PORT = 5196;
@@ -58,8 +59,10 @@ export type PhoneWish =
 
 export interface RemoteStatus {
   on: boolean;
-  /** Whether the way over the person's server is set up on this computer. */
+  /** Whether this computer has a way out: a server of the person's own, or cloudflared. */
   ready: boolean;
+  /** The address is new at each start, so phones have to be paired again. */
+  changing: boolean;
   /** The phone's address answers from outside. */
   linked: boolean;
   error?: string;
@@ -116,6 +119,8 @@ export function createRemote({
   folder = join(homedir(), ".studio-lam-phim"),
   port = PORT,
   tunnel: makeTunnel = startTunnel,
+  quick: makeQuick = startQuick,
+  find = findCloudflared,
 } = {}) {
   const file = join(folder, "dieu-khien.json");
   const nonce = randomUUID();
@@ -137,6 +142,8 @@ export function createRemote({
   let tunnel: { stop: () => void } | undefined;
   let error: string | undefined;
   let checked = { at: 0, linked: false };
+  /** The name phones open, without https://. A quick tunnel's is known only once it runs. */
+  let address: string | null = bridge?.address ?? null;
   let studioPort = 0;
   let window: { id: string; page: ServerResponse } | undefined;
   /** The window's last word on each thing it shows. */
@@ -262,7 +269,7 @@ export function createRemote({
   }
 
   async function answer(req: IncomingMessage, res: ServerResponse): Promise<void> {
-    const home = bridge?.address;
+    const home = address;
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "no-referrer");
     res.setHeader("X-Robots-Tag", "noindex");
@@ -296,9 +303,10 @@ export function createRemote({
       const { error: failure } = await askWindow(wish);
       return failure ? json(res, 409, { error: failure }) : json(res, 200, { ok: true });
     }
+    // Cloudflare holds back what a GET streams, and passes on at once what a POST does.
+    if (req.method === "POST" && path === "/live") return live(res, device);
     if (req.method !== "GET") return json(res, 404, { error: "not found" });
     if (path === "/me") return json(res, 200, { ok: true });
-    if (path === "/live") return live(res, device);
     // A locked app shows its films to nobody, this phone included.
     if (!window) return json(res, 409, { error: "App trên máy tính đang đóng hoặc đang khóa." });
     if (path === "/lists") {
@@ -319,8 +327,20 @@ export function createRemote({
     json(res, 404, { error: "not found" });
   }
 
+  /** A quick tunnel has a new address, or lost it. What phones held belonged to the old one. */
+  function moved(to: string | null): void {
+    address = to;
+    code = null;
+    checked = { at: 0, linked: false };
+    for (const page of phones.keys()) page.end();
+    if (!to || !kept.devices.length) return;
+    kept.devices = [];
+    save();
+  }
+
   function open(): void {
-    if (gate || !bridge) return;
+    const program = bridge ? null : find();
+    if (gate || (!bridge && !program)) return;
     error = undefined;
     const mine = createServer((req, res) => {
       answer(req, res).catch(() => {
@@ -334,9 +354,10 @@ export function createRemote({
       error = failure.message;
       close();
     });
-    const way = bridge;
     mine.listen(port, "127.0.0.1", () => {
-      if (gate === mine) tunnel = makeTunnel(way, port, folder);
+      if (gate !== mine) return;
+      if (bridge) tunnel = makeTunnel(bridge, port, folder);
+      else if (program) tunnel = makeQuick(program, port, folder, moved);
     });
   }
 
@@ -347,15 +368,16 @@ export function createRemote({
     gate?.close();
     gate?.closeAllConnections();
     gate = undefined;
+    address = bridge?.address ?? null;
     code = null;
     checked = { at: 0, linked: false };
   }
 
   /** Asks the phone's address from outside whether it is this app that answers. */
   async function check(): Promise<void> {
-    if (!gate || !bridge || Date.now() - checked.at < 4000) return;
+    if (!gate || !address || Date.now() - checked.at < 4000) return;
     checked.at = Date.now();
-    const said = await fetch(`https://${bridge.address}/ping`, {
+    const said = await fetch(`https://${address}/ping`, {
       signal: AbortSignal.timeout(5000),
     })
       .then((res) => res.json())
@@ -371,12 +393,21 @@ export function createRemote({
       added,
       here: here.has(id),
     }));
-    return { on: kept.on, ready: Boolean(bridge), linked: checked.linked, error, devices };
+    return {
+      on: kept.on,
+      ready: Boolean(bridge ?? find()),
+      changing: !bridge,
+      linked: checked.linked,
+      error,
+      devices,
+    };
   }
 
   /** The window's side. `action` follows /api/agent/remote/; undefined when it is not one of these. */
   async function act(action: string, data: Record<string, unknown>): Promise<unknown> {
     if (action === "state") {
+      // cloudflared may have been installed after the switch was turned on.
+      if (kept.on && !error) open();
       await check();
       return status();
     }
@@ -388,11 +419,11 @@ export function createRemote({
       return status();
     }
     if (action === "pair") {
-      if (!gate || !bridge) throw new Error("Turn remote control on first.");
+      if (!gate || !address) throw new Error("Turn remote control on first.");
       const value = randomBytes(16).toString("base64url");
       code = { hash: hashOf(value), until: Date.now() + CODE_LASTS };
       // Behind the "#" it never leaves the phone's browser in an address, only in the pairing itself.
-      return { link: `https://${bridge.address}/#${value}`, until: code.until };
+      return { link: `https://${address}/#${value}`, until: code.until };
     }
     if (action === "forget") {
       kept.devices = kept.devices.filter(({ id }) => id !== data.id);

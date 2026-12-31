@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { createRemote, parsePhoneWish, type Remote, type RemoteStatus } from "./vite.agent.remote";
+import { quickArgs } from "./vite.agent.quick";
 import { tunnelArgs } from "./vite.agent.tunnel";
 
 const HOME = "phone.example";
@@ -105,12 +106,14 @@ it("pairs one phone with one code, and keeps no key that could be stolen from th
 it("refuses strangers, other addresses and other websites", async () => {
   await turnOn();
   const cookie = await pairPhone();
-  for (const path of ["/me", "/live", "/lists", "/frame?film=a&t=1", "/video/a.mp4"])
+  for (const path of ["/me", "/lists", "/frame?film=a&t=1", "/video/a.mp4"])
     expect((await call(path)).code).toBe(401);
   expect((await call("/do", { act: "stop" })).code).toBe(401);
   expect((await call("/me", undefined, { cookie, host: "127.0.0.1:5297" })).code).toBe(403);
   const elsewhere = { cookie, origin: "https://elsewhere.example" };
   expect((await call("/do", { act: "stop" }, elsewhere)).code).toBe(403);
+  expect((await call("/live", {})).code).toBe(401);
+  expect((await call("/live", {}, elsewhere)).code).toBe(403);
 });
 
 it("forgets a phone at once", async () => {
@@ -140,7 +143,8 @@ it("shows only the newest window, and nothing once that is closed", async () => 
   const cookie = await pairPhone();
   const { lines, close } = await openWindow();
   let heard = "";
-  const live = request({ port: PORT, path: "/live", headers: { host: HOME, cookie } }, (res) => {
+  const headers = { host: HOME, cookie, origin: `https://${HOME}` };
+  const live = request({ port: PORT, method: "POST", path: "/live", headers }, (res) => {
     res.on("data", (part) => (heard += part));
     res.on("error", () => {});
   });
@@ -174,4 +178,41 @@ it("forwards one port of this computer and nothing else", () => {
   expect(args).toContain("-N");
   expect(args.at(-2)).toBe("127.0.0.1:5196:127.0.0.1:5196");
   expect(args).toContain("StrictHostKeyChecking=yes");
+});
+
+it("goes over Cloudflare when there is no server, and forgets phones when the address changes", async () => {
+  remote.close();
+  rmSync(join(folder, "cau-noi.json"));
+  let tell: (address: string | null) => void = () => {};
+  const quick = vi.fn((_program, _port, _folder, say: typeof tell) => {
+    tell = say;
+    return { stop: vi.fn() };
+  });
+  let program: string | null = null;
+  remote = createRemote({ folder, port: PORT, tunnel, quick, find: () => program });
+  const state = async () => (await remote.act("state", {})) as RemoteStatus;
+  await remote.act("switch", { on: true });
+  expect(await state()).toMatchObject({ on: true, ready: false, linked: false });
+  expect(quick).not.toHaveBeenCalled();
+
+  // Installed while the app is open.
+  program = "cloudflared";
+  expect(await state()).toMatchObject({ ready: true, changing: true });
+  await vi.waitFor(() => expect(quick).toHaveBeenCalledOnce());
+  expect(tunnel).not.toHaveBeenCalled();
+  await expect(remote.act("pair", {})).rejects.toThrow();
+  expect((await call("/")).code).toBe(403);
+
+  tell(HOME);
+  const cookie = await pairPhone();
+  expect((await call("/me", undefined, { cookie })).code).toBe(200);
+  tell(null);
+  expect((await call("/me", undefined, { cookie })).code).toBe(403);
+  tell("other.example");
+  expect((await call("/me", undefined, { cookie, host: "other.example" })).code).toBe(401);
+  expect((await state()).devices).toEqual([]);
+});
+
+it("opens only the phone's door through Cloudflare", () => {
+  expect(quickArgs(5196, "x.yml").slice(-2)).toEqual(["--url", "http://127.0.0.1:5196"]);
 });
