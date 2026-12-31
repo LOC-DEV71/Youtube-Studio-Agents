@@ -18,3 +18,6 @@ node_modules/
 hyperframes/packages/studio/data/
 *.exe
 *.log
+
+# lefthook tự tạo khi cài
+lefthook.yml
