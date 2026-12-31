@@ -1,0 +1,12 @@
+{
+  "name": "lam-phim",
+  "interface": { "displayName": "Làm phim" },
+  "plugins": [
+    {
+      "name": "lam-phim",
+      "source": { "source": "local", "path": "./codex" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Creativity"
+    }
+  ]
+}

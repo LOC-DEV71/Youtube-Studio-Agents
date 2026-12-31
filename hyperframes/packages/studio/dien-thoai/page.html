@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#0d1530" />
+    <title>Youtube Create</title>
+    <link rel="stylesheet" href="/page.css" />
+    <script src="/page.js" defer></script>
+  </head>
+  <body>
+    <main id="door" hidden>
+      <h1>Youtube Create</h1>
+      <p id="door-said">Đang nối tới máy tính…</p>
+      <button id="door-pair" class="main" type="button" hidden>Ghép điện thoại này</button>
+    </main>
+
+    <div id="app" hidden>
+      <header>
+        <div class="names">
+          <h1 id="title">Youtube Create</h1>
+          <p id="state" role="status"></p>
+        </div>
+        <button id="stop" type="button" hidden>Dừng</button>
+      </header>
+      <div id="exports" aria-live="off"></div>
+      <p id="notice" role="alert" hidden></p>
+
+      <section id="tab-chat">
+        <div id="talk"></div>
+        <form id="composer">
+          <ul id="waiting"></ul>
+          <div class="row">
+            <textarea id="draft" rows="1" aria-label="Nhắn trợ lý" placeholder="Nhắn trợ lý…"></textarea>
+            <button class="main" type="submit">Gửi</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="tab-films" class="page" hidden>
+        <div id="watch" hidden>
+          <h2>Xem khung phim</h2>
+          <img id="frame" alt="Khung phim đang xem" hidden />
+          <div class="row">
+            <input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="Thời điểm trong phim" />
+            <output id="time-said" for="time">0:00</output>
+          </div>
+          <button id="snap" type="button">Xem khung này</button>
+        </div>
+        <h2>Tạo mới</h2>
+        <form id="new-film" class="row">
+          <input id="film-name" maxlength="60" aria-label="Tên phim mới" placeholder="Tên phim mới" />
+          <button class="main" type="submit">Tạo phim</button>
+        </form>
+        <button id="new-idea" type="button">+ Ý tưởng mới</button>
+        <button id="new-chat" type="button" hidden>+ Đoạn chat mới cho phim này</button>
+        <h2 id="chats-title" hidden>Đoạn chat của phim này</h2>
+        <ul id="chats" class="list"></ul>
+        <h2>Phim</h2>
+        <ul id="films" class="list"></ul>
+        <h2>Ý tưởng</h2>
+        <ul id="ideas" class="list"></ul>
+      </section>
+
+      <section id="tab-videos" class="page" hidden>
+        <video id="player" controls playsinline preload="metadata" hidden></video>
+        <h2>Video đã xong</h2>
+        <ul id="videos" class="list"></ul>
+      </section>
+
+      <nav aria-label="Trang">
+        <button type="button" data-tab="chat" aria-current="page">Chat</button>
+        <button type="button" data-tab="films">Phim</button>
+        <button type="button" data-tab="videos">Video</button>
+      </nav>
+    </div>
+  </body>
+</html>

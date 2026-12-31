@@ -1,0 +1,20 @@
+# Khóa, cài đặt và dữ liệu riêng của người dùng: không bao giờ đưa lên
+.env
+.env.*
+!.env.example
+cai-dat.json*
+lock.json
+drive.json
+youtube.json
+phim/
+phim-mau/
+y-tuong/
+tro-ly/
+kho-do/
+
+# Tự cài hoặc tự tạo trên từng máy
+giong-doc/
+node_modules/
+hyperframes/packages/studio/data/
+*.exe
+*.log

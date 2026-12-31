@@ -1,0 +1,45 @@
+YOUTUBE CREATE (HyperFrames tiếng Việt, chạy trên máy bạn)
+
+Mở Studio:   bấm đúp "Youtube Create" trên Desktop
+Đóng cửa sổ: Studio vẫn chạy ở khay cạnh đồng hồ, AI vẫn làm tiếp. Bấm biểu tượng ở đó để mở lại.
+Tắt Studio:  bấm chuột phải biểu tượng ở khay, chọn Tắt hẳn
+Dự phòng:    app không mở được thì bấm đúp chay-studio.bat để xem lỗi
+Đừng chuyển "Youtube Create.exe" ra khỏi thư mục này. Muốn để chỗ khác thì tạo lối tắt.
+
+Các trang (thanh bên trái)
+  Trang chính    phim đang làm, ý tưởng gần đây, video mới xong
+  Ý tưởng        chat với AI, tự lưu từng cuộc. Bấm "Làm thành phim" để tạo phim từ ý tưởng.
+                 Bấm một cuộc chat cũ để xem lại, rồi bấm "Mở phim" để vào phim của nó.
+  Studio         dựng phim. Để trống tới khi bạn mở một phim.
+  Video đã xong  bấm vào hình để mở phim của video, bấm "Xem" để phát
+  Cài đặt        AI, ảnh và video, giọng đọc, YouTube, khóa app
+
+AI
+  Chọn Claude, Codex, Gemini hoặc DeepSeek trong Cài đặt. Hạn mức còn lại cũng hiện ở đó.
+  Claude, Codex, Gemini dùng tài khoản đã đăng nhập trên máy. DeepSeek cần khóa API, trừ tiền theo lượng dùng.
+  Bật "Phối hợp với nhau" thì Claude, Codex, Gemini tự gọi nhau khi một bên sắp hết hạn mức:
+    - Ảnh: nhờ Codex hoặc Gemini tạo.
+    - Video AI: luôn làm trên Google Flow, qua Claude.
+    - Đang làm mà hết hạn mức: trợ lý khác làm tiếp.
+    - Không bao giờ tự gọi DeepSeek vì tốn tiền.
+    - Kịch bản: một AI khác hãng đóng vai chuyên gia, bắt lỗi từng câu trước khi làm phim.
+  Trong Studio, bấm nút chat tròn góc phải dưới để nhờ sửa phim.
+  Không ưng thì bấm Hoàn tác ở dòng thời gian, chờ vài giây.
+  Ảnh, video tải về nằm trong assets của phim, nguồn và giấy phép ghi ở assets\NGUON.txt.
+  Nên mở trang nguồn xem lại giấy phép trước khi đăng.
+
+Khóa app (Cài đặt, mục Khóa app)
+  Đặt mật khẩu trước, rồi thêm khuôn mặt và Gmail để lấy lại mật khẩu.
+  Ảnh chụp rõ mặt có thể đánh lừa camera. Khóa chỉ chặn mở app, không mã hóa file phim.
+  Quên hết: xóa file lock.json trong C:\Users\<tên bạn>\.studio-lam-phim rồi mở lại app.
+
+Các thư mục
+  phim\         mỗi phim một thư mục
+  y-tuong\      các cuộc chat ý tưởng
+  tien-ich\     bộ kỹ năng thêm cho AI: kiểm chứng nội dung, Blender 3D, chuyển cảnh, phụ đề (Claude, DeepSeek, Gemini chung, Codex riêng)
+  cai-dat.json  cài đặt của app (không chứa khóa API)
+  hyperframes\  mã nguồn Studio, sửa thoải mái (giấy phép Apache 2.0)
+
+Sửa chữ tiếng Việt
+  hyperframes\packages\studio\src\i18n\vi.txt
+  Mỗi dòng: tiếng Anh => tiếng Việt. Sửa bên phải, lưu, rồi tải lại trang.

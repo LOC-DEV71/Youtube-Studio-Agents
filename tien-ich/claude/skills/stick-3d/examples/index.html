@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="lib/three.min.js"></script>
+    <script src="lib/stage3d.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0b1c55; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+      <canvas id="stage"></canvas>
+    </div>
+    <script>
+      const S = Stage3D;
+      const night = S.create({ canvas: document.getElementById("stage"), sky: "dusk" });
+      night.hour = ["dusk", "night", 0.35];
+
+      // Two places on one stage, far apart: only the camera moves between them.
+      const FAR = 400;
+      night.land({ trees: 34, clear: 11, kind: "pine", color: "#8a7f55" });
+      night.add(S.hut({ size: 1.25 }), [-3.6, 0, -2.4], 0.5);
+      night.add(S.hut({ size: 1.05, color: "#8d6a48" }), [3.9, 0, -3.4], -0.4);
+      for (const [x, z, s] of [[-1.6, 1.9, 0.5], [2.4, 1.6, 0.7], [5.6, 0.6, 1.4]]) night.add(S.rock({ seed: s * 9, size: s }), [x, 0, z]);
+      const fire = night.add(S.fire({ size: 1.1 }), [0.3, 0, 0.2]);
+      const ugg = night.add(S.person({ hair: "messy", hairColor: "#4b2e1d", clothes: "fur", color: "#a9743f", beard: true }), [-1.2, 0, 0.5]);
+      const ogg = night.add(S.person({ hair: "long", hairColor: "#7a4526", clothes: "fur", color: "#8b5a34", tall: 1.62 }), [1.7, 0, 0.3]);
+
+      const road = night.road({ lanes: 3, seed: 4 });
+      road.position.x = FAR;
+      const truck = night.add(S.vehicle({ kind: "pickup", color: "#d99a1c", name: "UNIT 12", plate: "CASE 04" }), [FAR, 0, 0]);
+      const driver = S.person({ hat: "cap", hatColor: "#2f6f5e", clothes: "vest", color: "#e07b28", bust: true, tall: 1.5 });
+      truck.sit(driver);
+      const pad = S.cushion({ length: 5 });
+      pad.position.x = -2.95;
+      const board = S.arrowBoard({ width: 2 });
+      board.position.set(-2.3, 2.75, 0);
+      board.rotation.y = -Math.PI / 2;
+      truck.add(pad, board);
+      const car = night.add(S.vehicle({ color: "#a33b3f", plate: "ZZZ 000" }), [FAR - 30, 0, 0]);
+      const sleeper = S.person({ hair: "spiky", hairColor: "#2d2230", color: "#33566e", bust: true, tall: 1.35 });
+      car.sit(sleeper);
+      const bits = night.add(S.burst({}), [FAR, 0.8, 0]);
+      for (let i = 0; i < 7; i++) night.add(S.cone(), [FAR - 6 + i * 4, 0, 3.4]);
+
+      const HIT = 9;
+      night.shots([
+        {
+          at: 0,
+          from: { eye: [0.5, 5.2, 13], to: [0, 2.2, 0], fov: 38 },
+          till: { eye: [0.2, 1.7, 6.2], to: [0.1, 1.15, 0], fov: 38 },
+          play: (t) => {
+            night.sky("dusk", "night", 0.35);
+            fire.pose({ t });
+            ugg.pose({ t, pose: "hold", eyes: t > 2.1 ? "wide" : "tired", look: [0.6, 0.1], mouth: t > 2.1 ? "o" : "flat" });
+            ogg.pose({ t, pose: t > 1.4 ? "point" : "stand", flip: true, eyes: "open", look: [0.5, 0], talk: t > 1.2 && t < 2.6 ? S.talking(t) : undefined });
+          },
+        },
+        {
+          at: 3.2,
+          from: { eye: [-1.5, 1.5, 3], to: [-1.2, 1.25, 0.5], fov: 36 },
+          till: { eye: [-1.4, 1.45, 2.5], to: [-1.2, 1.3, 0.5], fov: 34 },
+          play: (t, s) => {
+            fire.pose({ t });
+            ugg.pose({ t, pose: "shout", eyes: "wide", mouth: "shout", tilt: Math.sin(s * 22) * 0.05 });
+          },
+        },
+        {
+          at: 4.6,
+          from: { eye: [FAR + 7.5, 1.3, 4.6], to: [FAR + 1, 1.3, 0], fov: 40 },
+          till: { eye: [FAR + 4.6, 2.1, 2.6], to: [FAR + 0.4, 1.5, 0.2], fov: 34 },
+          play: (t) => {
+            night.sky("night");
+            truck.pose({ km: 0 });
+            pad.pose({ fold: 0 });
+            board.pose({ lit: Math.floor(t * 2.5) % 2 });
+            car.position.x = FAR - 60;
+            driver.pose({ t, pose: "drive", eyes: t > 6 ? "tired" : "open", look: [t > 5.6 ? -0.8 : 0.4, 0], mouth: "flat" });
+          },
+        },
+        {
+          at: 6.9,
+          ease: "line",
+          from: () => ({ eye: [car.position.x + 4.1, 1.6, 1.5], to: [car.position.x - 0.1, 1.05, 0.25], fov: 38 }),
+          shake: 0.02,
+          play: (t, s) => {
+            car.position.x = FAR - 40 + s * 11;
+            car.pose({ km: s * 11 });
+            sleeper.pose({ t, pose: "sleep", eyes: "closed", mouth: "o", tilt: 0.22 + Math.sin(t * 2) * 0.05 });
+            night.wind(t, [car.position.x, 0, 0]);
+          },
+        },
+        {
+          at: 8.3,
+          ease: "out",
+          from: { eye: [FAR - 9.5, 1.5, 7.2], to: [FAR - 6.4, 1, 0], fov: 42 },
+          till: { eye: [FAR - 5, 2.4, 8.6], to: [FAR - 4.8, 1.1, 0], fov: 42 },
+          shake: (s) => 0.012 + Math.max(0, 0.16 - Math.abs(s - 0.75) * 0.5),
+          play: (t) => {
+            const fold = S.during(t, HIT, HIT + 0.55, "out") * 0.86;
+            truck.pose({ km: 0, brake: 1 });
+            pad.pose({ fold });
+            board.pose({ lit: Math.floor(t * 2.5) % 2 });
+            const front = FAR - 2.95 - pad.length - 0.16 - car.half;
+            car.position.x = t < HIT ? front - (HIT - t) * 13 : front;
+            car.pose({ km: t * 11, brake: t > HIT ? 1 : 0, bump: S.during(t, HIT, HIT + 0.12) * (1 - S.during(t, HIT + 0.12, HIT + 0.5)) * 0.14 });
+            sleeper.pose({ t, pose: "drive", eyes: t > HIT ? "wide" : "closed", mouth: t > HIT ? "teeth" : "o" });
+            bits.position.x = front + car.half;
+            bits.pose({ t: t - HIT });
+          },
+        },
+        {
+          at: 10.3,
+          from: () => ({ eye: [car.position.x + 1.5, 1.5, 3.3], to: [car.position.x - 0.15, 1.15, 0.4], fov: 26 }),
+          play: (t) => {
+            bits.pose({ t: -1 });
+            car.pose({ km: 0 });
+            sleeper.pose({ t, pose: "drive", eyes: "angry", mouth: "teeth", tilt: Math.sin(t * 24) * 0.03 });
+          },
+        },
+      ]);
+      window.__timelines = window.__timelines || {};
+    </script>
+  </body>
+</html>

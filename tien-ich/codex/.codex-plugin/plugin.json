@@ -1,0 +1,6 @@
+{
+  "name": "lam-phim",
+  "version": "1.0.4",
+  "description": "Skills for the video app: light 3D sets with stick people, Blender 3D shots, camera-like motion, scene transitions, captions.",
+  "skills": "./skills/"
+}
