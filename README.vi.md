@@ -7,8 +7,10 @@
 Từ một câu chat đến video hoàn chỉnh: ý tưởng, kịch bản, hình ảnh, giọng đọc, dựng phim, xuất MP4.
 
 <a href="https://github.com/LOC-DEV71/Youtube-Studio-Agents/archive/refs/heads/main.zip"><img src="images/tai-windows.svg" alt="Tải về cho Windows 10 và 11" width="340"></a>
+<a href="https://loc-dev71.github.io/Youtube-Studio-Agents/"><img src="images/dung-thu.svg" alt="Dùng thử giao diện ngay trên trình duyệt" width="340"></a>
 
-Giải nén, bấm đúp <b>INSTALL.bat</b>, app tự cài phần còn lại.
+Giải nén, bấm đúp <b>INSTALL.bat</b>, app tự cài phần còn lại.<br>
+Hoặc xem thử giao diện trên trình duyệt trước, bằng tiếng Việt hoặc tiếng Anh. Bản dùng thử có dữ liệu mẫu, không cần tài khoản.
 
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 ![Node.js 22.19+](https://img.shields.io/badge/Node.js-22.19%2B-339933)
@@ -167,11 +169,13 @@ Các bước chi tiết cho Google nằm trong [HUONG-DAN.md](HUONG-DAN.md#kết
 Youtube-Studio-Agents
 ├─ INSTALL.bat, install.ps1     Bộ cài một lần bấm
 ├─ chay-studio.bat              Chạy app trong trình duyệt
+├─ docs                         Bản dùng thử, dựng từ packages/studio/demo
 ├─ hyperframes
 │  ├─ app-windows               Cửa sổ Windows (C#, WebView2)
 │  ├─ packages/studio
 │  │  ├─ vite.agent*            Máy chủ: AI, Drive, YouTube, khóa app
 │  │  ├─ src/components/agent   Giao diện các trang
+│  │  ├─ demo                   Dữ liệu mẫu và chữ tiếng Anh của bản dùng thử
 │  │  └─ src/i18n/vi.txt        Bản dịch tiếng Việt
 │  ├─ registry, skills          Khối dựng sẵn và kỹ năng của HyperFrames
 │  └─ packages/*                Lõi, trình phát, bộ xuất phim
@@ -185,6 +189,8 @@ Kiểm tra trước khi gửi thay đổi, chạy trong `hyperframes\packages\st
 bun x tsc --noEmit
 bun x vitest run vite.agent src/components/agent src/i18n src/styles
 ```
+
+Dựng lại bản dùng thử: chạy `bun packages/studio/demo/build.mjs` trong `hyperframes`.
 
 Sửa giao diện thì app tự cập nhật. Sửa `vite.agent*` thì máy chủ khởi động lại, đừng làm khi AI đang chạy.
 Báo lỗi tại [Issues](https://github.com/LOC-DEV71/Youtube-Studio-Agents/issues), kèm các bước gặp lỗi. Nhớ xóa khóa và email khỏi ảnh chụp.

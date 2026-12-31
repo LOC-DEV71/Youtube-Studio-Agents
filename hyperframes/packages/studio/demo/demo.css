@@ -1,0 +1,110 @@
+/* The strip under the app belongs to the demo's own bar, so it never covers a button. */
+html #root {
+  height: calc(100dvh - 46px);
+}
+.demo-note {
+  position: fixed;
+  right: 16px;
+  bottom: 6px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 5px 4px 16px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  background: rgb(18 22 48 / 0.82);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.35);
+  color: #dfe5f5;
+  font:
+    500 13px/1.3 "Segoe UI",
+    system-ui,
+    sans-serif;
+  backdrop-filter: blur(16px);
+}
+.demo-note a {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #1273e6;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.demo-note a:hover {
+  background: #2b86f3;
+}
+@media (max-width: 720px) {
+  .demo-note span {
+    display: none;
+  }
+}
+.demo-note div {
+  display: flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+}
+.demo-note button {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.demo-note button[aria-pressed="true"] {
+  background: #fff;
+  color: #141a36;
+}
+.demo-ask {
+  width: min(420px, calc(100vw - 32px));
+  margin: auto;
+  padding: 32px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 24px;
+  background: #171c3a;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
+  color: #eef1fb;
+  font:
+    400 15px/1.5 "Segoe UI",
+    system-ui,
+    sans-serif;
+  text-align: center;
+}
+.demo-ask::backdrop {
+  background: rgb(8 10 26 / 0.6);
+  backdrop-filter: blur(14px);
+}
+.demo-ask h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+.demo-ask p {
+  margin: 8px 0 22px;
+  color: #b9c2de;
+}
+.demo-ask button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  padding: 14px 18px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.07);
+  color: inherit;
+  cursor: pointer;
+}
+.demo-ask button:hover,
+.demo-ask button:focus-visible {
+  border-color: #6fb1ff;
+  background: #1273e6;
+  outline: none;
+}
+.demo-ask b {
+  font-size: 16px;
+}
+.demo-ask small {
+  font-size: 13px;
+  opacity: 0.85;
+}

@@ -7,8 +7,10 @@
 From one chat message to a finished video: idea, script, visuals, narration, editing and MP4 export.
 
 <a href="https://github.com/LOC-DEV71/Youtube-Studio-Agents/archive/refs/heads/main.zip"><img src="images/download-windows.svg" alt="Download for Windows 10 and 11" width="340"></a>
+<a href="https://loc-dev71.github.io/Youtube-Studio-Agents/"><img src="images/try-demo.svg" alt="Try the interface in your browser" width="340"></a>
 
-Unzip it and double-click <b>INSTALL.bat</b>. It sets up the rest.
+Unzip it and double-click <b>INSTALL.bat</b>. It sets up the rest.<br>
+Or try the interface in your browser first, in English or Vietnamese. It uses sample data and needs no account.
 
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 ![Node.js 22.19+](https://img.shields.io/badge/Node.js-22.19%2B-339933)
@@ -19,12 +21,12 @@ Unzip it and double-click <b>INSTALL.bat</b>. It sets up the rest.
 
 [Install](#install) · [Your first film](#your-first-film) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting) · [User guide](GUIDE.md)
 
-<img src="images/kaori.png" alt="The Kaori assistant page" width="900">
+<img src="images/en/kaori.png" alt="The Kaori assistant page" width="900">
 
 </div>
 
 > [!IMPORTANT]
-> The app's interface and its assistants currently speak **Vietnamese**. Films can be made in other languages, including English. This documentation gives the Vietnamese label next to each English name.
+> The app's interface and its assistants currently speak **Vietnamese**. Films can be made in other languages, including English. This documentation gives the Vietnamese label next to each English name. A language setting is planned; the [live demo](https://loc-dev71.github.io/Youtube-Studio-Agents/) already shows the interface in both languages.
 
 ## Features
 
@@ -43,8 +45,8 @@ Unzip it and double-click <b>INSTALL.bat</b>. It sets up the rest.
 
 <table>
 <tr>
-<td><img src="images/analytics.png" alt="The Analytics page with sample data"></td>
-<td><img src="images/reminders.png" alt="The Reminders page with sample data"></td>
+<td><img src="images/en/analytics.png" alt="The Analytics page with sample data"></td>
+<td><img src="images/en/reminders.png" alt="The Reminders page with sample data"></td>
 </tr>
 <tr>
 <td align="center">Channel analytics (sample data)</td>
@@ -170,11 +172,13 @@ The guide has the [Google steps in full](GUIDE.md#connect-google-drive-and-youtu
 Youtube-Studio-Agents
 ├─ INSTALL.bat, install.ps1     One-click installer
 ├─ chay-studio.bat              Runs the app in a browser
+├─ docs                         The live demo, built from packages/studio/demo
 ├─ hyperframes
 │  ├─ app-windows               Windows app (C#, WebView2)
 │  ├─ packages/studio
 │  │  ├─ vite.agent*            Server: AI, Drive, YouTube, app lock
 │  │  ├─ src/components/agent   The app's pages
+│  │  ├─ demo                   Sample data and English text for the live demo
 │  │  └─ src/i18n/vi.txt        Vietnamese translation
 │  ├─ registry, skills          HyperFrames blocks and skills
 │  └─ packages/*                Core, player and renderer
@@ -188,6 +192,8 @@ Before sending a change, run this in `hyperframes\packages\studio`:
 bun x tsc --noEmit
 bun x vitest run vite.agent src/components/agent src/i18n src/styles
 ```
+
+To rebuild the live demo, run `bun packages/studio/demo/build.mjs` in `hyperframes`.
 
 Interface edits show up at once. Editing `vite.agent*` restarts the server, so avoid it while an AI is working.
 Report problems in [Issues](https://github.com/LOC-DEV71/Youtube-Studio-Agents/issues) with the steps to reproduce them, and remove keys and email addresses from screenshots.

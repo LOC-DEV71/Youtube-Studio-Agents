@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="84" viewBox="0 0 340 84" role="img" aria-label="Try the interface in your browser">
+  <defs>
+    <linearGradient id="nen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a06bff"/>
+      <stop offset=".55" stop-color="#6a3fe0"/>
+      <stop offset="1" stop-color="#d23f9c"/>
+    </linearGradient>
+    <linearGradient id="kinh" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="vien" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".45"/>
+    </linearGradient>
+    <linearGradient id="sang" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="khung"><rect x="4" y="4" width="332" height="76" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#khung)">
+    <rect x="4" y="4" width="332" height="76" fill="url(#nen)"/>
+    <rect x="4" y="4" width="332" height="36" fill="url(#kinh)"/>
+    <path d="M-70 84h44l28-84h-44z" fill="url(#sang)">
+      <animateTransform attributeName="transform" type="translate" values="0 0;440 0;440 0" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <rect x="5" y="5" width="330" height="74" rx="21" fill="none" stroke="url(#vien)" stroke-width="1.5"/>
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"><rect x="26" y="25" width="40" height="30" rx="5"/><path d="M36 61h20" stroke-linecap="round"/><path d="M42 33.500v13l11-6.500z" fill="#fff" stroke="none"/></g>
+  <g fill="#fff" font-family="'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif">
+    <text x="82" y="37" font-size="13" opacity=".9">Nothing to install</text>
+    <text x="82" y="60" font-size="22" font-weight="700">Try the interface</text>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M294 42h22m-9-9 9 9-9 9"/>
+  </g>
+</svg>
