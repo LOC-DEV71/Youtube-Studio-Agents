@@ -4,12 +4,32 @@ import { agentJson } from "./agentStore";
 
 const LOOK_EVERY = 10 * 60_000;
 
-export const useUpdates = create<{ state: UpdateState | null }>(() => ({ state: null }));
+const LATER = "updates-later";
+const mark = (state: UpdateState | null) =>
+  `${state?.latest} ${new Date().toLocaleDateString("sv-SE")}`;
+
+interface Updates {
+  state: UpdateState | null;
+  /** The version put off, and the day it was. */
+  later: string | null;
+}
+export const useUpdates = create<Updates>(() => ({
+  state: null,
+  later: localStorage.getItem(LATER),
+}));
+
+/** Not asked again about this version today. */
+export function updateLater() {
+  const later = mark(useUpdates.getState().state);
+  localStorage.setItem(LATER, later);
+  useUpdates.setState({ later });
+}
+export const isPutOff = ({ state, later }: Updates) => later === mark(state);
 
 export const loadUpdates = async () =>
   useUpdates.setState({ state: await agentJson<UpdateState>("updates") });
 
-export const changeUpdates = async (wish: { act: "look" | "get" | "auto"; on?: boolean }) =>
+export const changeUpdates = async (wish: { act: "look" | "get" }) =>
   useUpdates.setState({
     state: await agentJson<UpdateState>("updates", { method: "POST", body: JSON.stringify(wish) }),
   });

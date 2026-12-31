@@ -96,7 +96,7 @@ App tự chạy `cloudflared`, không cần tài khoản Cloudflare. Địa ch�
 
 ## Cập nhật
 
-**Cài đặt → Cập nhật** cho biết bản đang dùng, bản mới nhất và có gì mới. Bật **Tự cập nhật** thì app tự tải bản mới, rồi thay vào lần mở sau để không cắt ngang việc đang làm: tắt hẳn ở khay hệ thống rồi mở lại. Phim, đoạn chat và cài đặt giữ nguyên.
+**Cài đặt → Cập nhật** cho biết bản đang dùng, bản mới nhất và có gì mới. Khi có bản mới, app hiện bảng hỏi: **Cập nhật** thì tải về, **Để sau** thì hôm sau mới hỏi lại. Bạn chưa bấm Cập nhật thì app không tải gì. Bản mới thay vào lần mở sau để không cắt ngang việc đang làm: tắt hẳn ở khay hệ thống rồi mở lại. Phim, đoạn chat và cài đặt giữ nguyên.
 
 Nếu cài không được, app tự quay về bản cũ. Tính năng này dành cho bản tải bằng file ZIP và mở bằng **Youtube Create**. Nếu dùng Git thì chạy `git pull`, `bun install` và `bun run build`. Nếu bạn tự sửa file của app thì bản mới sẽ ghi đè; file trước đó nằm trong `cap-nhat\cu` tới lần cập nhật sau.
 

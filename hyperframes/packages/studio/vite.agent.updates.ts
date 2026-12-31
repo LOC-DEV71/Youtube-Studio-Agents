@@ -1,7 +1,8 @@
 /**
  * Keeps a downloaded copy of the app up to date with its public repository, straight from GitHub.
- * Only changed files are fetched, into a folder of their own. The Windows app puts them in place
- * before it starts next time (cap-nhat.ps1), so work under way is never interrupted.
+ * It only looks by itself. When the person says so, the changed files are fetched into a folder of
+ * their own, and the Windows app puts them in place before it starts next time (cap-nhat.ps1), so
+ * work under way is never interrupted.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -16,6 +17,7 @@ const MOST_FILES = 300;
 const AT_ONCE = 6;
 /** Not part of the running app. */
 const SKIPPED = /^(docs|images)\//;
+const VERSION_FILE = "hyperframes/packages/studio/src/components/agent/version.ts";
 const WINDOWS_TEXT = /\.(bat|ps1)$/i;
 const SHA = /^[0-9a-f]{40}$/;
 
@@ -23,10 +25,11 @@ export interface UpdateState {
   /** The commit this copy was made from; null where the app is being developed. */
   current: string | null;
   date?: string;
-  auto: boolean;
   /** When GitHub was last asked. */
   checked?: number;
   latest?: string;
+  /** The number people see, when the new version has another one. */
+  version?: string;
   changes: string[];
   /** Everything is here and goes in at the next start. */
   ready: boolean;
@@ -72,8 +75,8 @@ export function createUpdates(root: string, get: typeof fetch = fetch) {
   const state: UpdateState = {
     current: SHA.test(sha) ? sha : null,
     date,
-    auto: read(join(folder, "che-do.json"))?.auto !== false,
     latest: waiting?.to,
+    version: waiting?.version,
     changes: waiting?.changes ?? [],
     ready: Boolean(waiting),
     large: false,
@@ -123,6 +126,17 @@ export function createUpdates(root: string, get: typeof fetch = fetch) {
       .map(({ commit }) => commit.message.split("\n")[0])
       .reverse()
       .slice(0, 8);
+    state.version = undefined;
+    if (!files.some(({ filename }) => filename === VERSION_FILE)) return;
+    const text = await get(
+      `https://raw.githubusercontent.com/${REPO}/${last.sha}/${VERSION_FILE}`,
+      {
+        signal: AbortSignal.timeout(20_000),
+      },
+    )
+      .then((file) => (file.ok ? file.text() : ""))
+      .catch(() => ""); // Only the number would be missing.
+    state.version = /APP_VERSION = "([\d.]{1,12})"/.exec(text)?.[1];
   }
 
   async function bring(): Promise<void> {
@@ -168,6 +182,7 @@ export function createUpdates(root: string, get: typeof fetch = fetch) {
         from: state.current,
         to,
         date: latestDate,
+        version: state.version,
         changes: state.changes,
         files: names,
         remove: gone.filter((name) => !SKIPPED.test(name) && !names.includes(name)),
@@ -188,8 +203,7 @@ export function createUpdates(root: string, get: typeof fetch = fetch) {
       state.error = undefined;
       try {
         await look();
-        // What failed once is not tried again by itself.
-        if (fetchToo || (state.auto && failed?.to !== state.latest)) await bring();
+        if (fetchToo) await bring();
       } catch (error) {
         state.error = error instanceof Error ? error.message : String(error);
       } finally {
@@ -202,17 +216,8 @@ export function createUpdates(root: string, get: typeof fetch = fetch) {
 
   return {
     state: (): UpdateState => ({ ...state }),
-    async change(wish: { act?: string; on?: boolean }): Promise<UpdateState> {
-      if (wish.act === "auto") {
-        state.auto = wish.on === true;
-        await mkdir(folder, { recursive: true });
-        await writeFile(join(folder, "che-do.json"), JSON.stringify({ auto: state.auto }));
-        // One that is waiting would still go in, against what was just chosen.
-        if (!state.auto) {
-          await rm(plan, { force: true });
-          state.ready = false;
-        }
-      } else if (wish.act === "look") await run(false);
+    async change(wish: { act?: string }): Promise<UpdateState> {
+      if (wish.act === "look") await run(false);
       else if (wish.act === "get") await run(true);
       return { ...state };
     },

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { ArrowsClockwise, CheckCircle, DownloadSimple } from "@phosphor-icons/react";
-import { Button, Toggle } from "../ui";
+import { Button } from "../ui";
 import { messageOf } from "./agentStore";
 import { changeUpdates, isNewer, loadUpdates, useUpdates } from "./updateStore";
+import { APP_VERSION } from "./version";
 
 const REPO = "https://github.com/LOC-DEV71/Youtube-Studio-Agents";
 const short = (sha?: string | null) => sha?.slice(0, 7) ?? "";
@@ -31,7 +32,7 @@ export function UpdateSettings() {
         : state.large
           ? "Bản mới thay đổi nhiều, cần tải lại file ZIP từ GitHub rồi cài đè."
           : newer
-            ? "Có bản mới."
+            ? `Có bản mới${state.version ? ` ${state.version}` : ""}.`
             : state.checked
               ? "Bạn đang dùng bản mới nhất."
               : "Chưa kiểm tra bản mới.";
@@ -49,11 +50,13 @@ export function UpdateSettings() {
           <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-step-12">
             <dt className="text-text-2">Bản đang dùng</dt>
             <dd className="text-text-0">
-              {short(state.current)}
+              {APP_VERSION} · {short(state.current)}
               {state.date && ` · ${new Date(state.date).toLocaleDateString("vi-VN")}`}
             </dd>
             <dt className="text-text-2">Bản mới nhất</dt>
-            <dd className="text-text-0">{short(state.latest) || "Chưa rõ"}</dd>
+            <dd className="text-text-0">
+              {[state.version, short(state.latest) || "Chưa rõ"].filter(Boolean).join(" · ")}
+            </dd>
             {state.checked && (
               <>
                 <dt className="text-text-2">Kiểm tra lúc</dt>
@@ -76,21 +79,10 @@ export function UpdateSettings() {
               </ul>
             </div>
           )}
-          <div className="flex items-center gap-3">
-            <p className="flex-1 text-step-12 text-text-1">
-              Tự cập nhật
-              <span className="block text-text-2">
-                App hỏi GitHub vài lần mỗi ngày, tải sẵn, rồi thay vào lần mở app sau. Phim, đoạn
-                chat và cài đặt của bạn giữ nguyên.
-              </span>
-            </p>
-            <Toggle
-              label="Tự cập nhật"
-              checked={state.auto}
-              disabled={working}
-              onCommit={(on) => void attempt(() => changeUpdates({ act: "auto", on }))}
-            />
-          </div>
+          <p className="text-step-12 text-text-2">
+            App hỏi GitHub vài lần mỗi ngày và báo khi có bản mới. Bạn bấm Cập nhật thì mới tải, rồi
+            thay vào lần mở app sau. Phim, đoạn chat và cài đặt của bạn giữ nguyên.
+          </p>
           <div className="flex flex-wrap gap-2">
             {newer && !state.ready && !state.large && (
               <Button
@@ -99,7 +91,7 @@ export function UpdateSettings() {
                 icon={<DownloadSimple size={14} />}
                 onClick={() => void attempt(() => changeUpdates({ act: "get" }))}
               >
-                {working ? "Đang tải…" : "Tải bản mới"}
+                {working ? "Đang tải…" : "Cập nhật"}
               </Button>
             )}
             <Button

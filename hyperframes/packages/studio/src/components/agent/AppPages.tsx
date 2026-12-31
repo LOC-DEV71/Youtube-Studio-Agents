@@ -31,6 +31,7 @@ import { IdeasPage } from "./IdeasPage";
 import { ReminderCard, RemindersPage } from "./RemindersPage";
 import { useReminders } from "./reminderStore";
 import { SettingsPage } from "./SettingsPage";
+import { UpdateCard } from "./UpdateCard";
 import { isNewer, useUpdates, watchUpdates } from "./updateStore";
 import { VideosPage } from "./VideosPage";
 
@@ -243,7 +244,10 @@ export function AppPages({ empty = false, children }: { empty?: boolean; childre
                 {children}
               </div>
               {page !== "studio" && <PageOverStudio key={page} page={page} />}
-              <ReminderCard />
+              <div className="side-cards">
+                <ReminderCard />
+                <UpdateCard />
+              </div>
             </div>
           </>
         )}

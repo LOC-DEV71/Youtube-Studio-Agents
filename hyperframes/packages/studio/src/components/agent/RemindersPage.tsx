@@ -219,7 +219,7 @@ export function ReminderCard() {
   const due = all.filter(({ now }) => now);
   if (due.length === 0 || page === "reminders" || putOff(later)) return null;
   return (
-    <aside data-no-translate aria-label="Nhắc nhở đến hạn" className="floating-glass reminder-card">
+    <aside data-no-translate aria-label="Nhắc nhở đến hạn" className="floating-glass side-card">
       <header className="flex items-center gap-2 text-step-13 font-semibold text-text-0">
         <BellRinging size={18} weight="fill" aria-hidden />
         <span className="flex-1">Nhắc nhở</span>

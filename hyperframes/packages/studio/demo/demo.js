@@ -192,7 +192,7 @@
     date: iso(-3),
     latest: "a41c9f2".padEnd(40, "0"),
     changes: ["feat: remote control through Cloudflare", "fix: faster previews for long films"],
-    auto: false,
+    version: "1.1",
     checked: now,
     ready: false,
     large: false,
@@ -406,7 +406,6 @@
     if (place === "settings") return ((settings = data), {});
     if (place === "reminders") return changeReminder(data);
     if (place === "updates") {
-      if (data.act === "auto") updates.auto = data.on;
       if (data.act === "get") updates.ready = true;
       updates.checked = Date.now();
       return updates;

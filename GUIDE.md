@@ -96,7 +96,7 @@ The app runs `cloudflared` itself, so no Cloudflare account is needed. The addre
 
 ## Updates
 
-**Settings → Updates** (*Cập nhật*) shows your version, the latest one and what is new. With **Update automatically** (*Tự cập nhật*) on, the app downloads new versions by itself. They go in the next time it starts, so your work is never interrupted: quit from the system tray, then open the app again. Your films, chats and settings are not touched.
+**Settings → Updates** (*Cập nhật*) shows your version, the latest one and what is new. When there is a new version, a card asks whether you want it: **Update** (*Cập nhật*) downloads it, **Later** (*Để sau*) hides the card until the next day. Nothing is downloaded before you press Update. It goes in the next time the app starts, so your work is never interrupted: quit from the system tray, then open the app again. Your films, chats and settings are not touched.
 
 If an update cannot be installed, the app goes back to the version you had. This works for copies downloaded as a ZIP and opened with **Youtube Create**. With a Git clone, use `git pull`, `bun install` and `bun run build`. Changes you made to the app's own files are overwritten; the previous files are kept in `cap-nhat\cu` until the next update.
 

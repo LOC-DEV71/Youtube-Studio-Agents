@@ -222,7 +222,7 @@
   font-size: 12px;
   font-weight: 600;
 }
-.reminder-card {
+.side-cards {
   position: absolute;
   top: 88px;
   right: 16px;
@@ -231,8 +231,15 @@
   flex-direction: column;
   gap: 12px;
   width: min(340px, 100% - 32px);
+  pointer-events: none;
+}
+.side-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   padding: 16px;
   border-radius: 22px;
+  pointer-events: auto;
 }
 .history-pane {
   position: absolute;

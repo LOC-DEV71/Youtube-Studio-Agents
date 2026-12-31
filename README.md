@@ -42,7 +42,7 @@ Or try the interface in your browser first, in English or Vietnamese. It uses sa
 | **Reminders** | Renewals and weekly, monthly or yearly tasks, with Windows notifications |
 | **Remote control** | Message the AI and follow progress from your phone |
 | **App lock** | Password and face unlock, recognised locally |
-| **Automatic updates** | Downloads new versions from this repository and installs them the next time the app starts |
+| **Updates** | Tells you when this repository has a new version. Press **Update** and it goes in the next time the app starts |
 
 <table>
 <tr>
@@ -150,7 +150,7 @@ The guide has the [Google steps in full](GUIDE.md#connect-google-drive-and-youtu
 
 - Films, chats and settings stay on your PC. Keys are kept in `%USERPROFILE%\.studio-lam-phim`. None of them are part of this repository.
 - The app sends no usage statistics to HeyGen or to the author.
-- To look for updates, the app asks GitHub a few times a day. You can turn this off under **Settings → Updates** (*Cập nhật*).
+- To look for updates, the app asks GitHub a few times a day. Nothing is downloaded until you press **Update** (*Cập nhật*).
 - What you write in a chat goes to the AI provider you chose. Other services are contacted only when you use them.
 - The assistants run real commands on your PC. Only open films from sources you trust.
 

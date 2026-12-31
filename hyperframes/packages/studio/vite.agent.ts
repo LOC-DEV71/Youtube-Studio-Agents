@@ -785,21 +785,32 @@ async function sampleVoice(req: IncomingMessage, res: ServerResponse): Promise<v
   }
 }
 
+interface Work {
+  /** The secretary answers while a film is being made, so it has a place of its own. */
+  jobs: { main?: Job; helper?: Job };
+  runs: Map<string, Run>;
+}
+
 export function createAgentMiddleware(startedDir: string | undefined) {
-  // The secretary answers while a film is being made, so it has a place of its own.
-  const jobs: { main?: Job; helper?: Job } = {};
-  const runs = new Map<string, Run>();
+  const kept = globalThis as {
+    studioRemote?: Remote;
+    studioUpdates?: () => void;
+    studioWork?: Work;
+  };
+  // The server starts anew when its settings change, but an assistant at work goes on: it has to
+  // stay known here, or nobody could follow or stop it any more.
+  const { jobs, runs }: Work = (kept.studioWork ??= { jobs: {}, runs: new Map() });
   const runOf = (req: IncomingMessage) => {
     const run = runs.get(String(req.headers["x-studio-run"]));
     return run && isLoopbackHost(req.headers.host) ? run : undefined;
   };
   const quotas = quotaBook((member) => usage(member, startedDir ?? IDEAS_DIR));
   const lock = createLock(process.env.STUDIO_LOCK_DIR);
-  // The server starts anew when its settings change: the gate of the one before has to go first.
-  const kept = globalThis as { studioRemote?: Remote; studioUpdates?: () => void };
+  // The gate of the server before has to go first.
   kept.studioRemote?.close();
   const remote = createRemote({ folder: process.env.STUDIO_LOCK_DIR });
   kept.studioRemote = remote;
+  if (jobs.main?.running()) remote.working(jobs.main.info);
   kept.studioUpdates?.();
   kept.studioUpdates = updates.watch();
   return async (req: IncomingMessage, res: ServerResponse, next: () => void): Promise<void> => {
@@ -967,7 +978,7 @@ export function createAgentMiddleware(startedDir: string | undefined) {
     } finally {
       runs.delete(token);
       mine.end();
-      if (slot === "main") remote.working(null);
+      if (slot === "main") kept.studioRemote?.working(null);
     }
   };
 }

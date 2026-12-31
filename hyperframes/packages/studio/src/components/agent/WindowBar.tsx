@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { CornersIn, CornersOut, Minus, Plus, X } from "@phosphor-icons/react";
 import { inAppWindow, tellWindow } from "./appWindow";
+import { APP_VERSION } from "./version";
 
 const DOTS = [
   { wish: "close", title: "Close the window", icon: X },
@@ -73,7 +74,7 @@ export function WindowBar() {
         document.body,
       )}
       {createPortal(<WindowKeys />, document.body)}
-      <span data-no-translate>Youtube Create</span>
+      <span data-no-translate>Youtube Create {APP_VERSION}</span>
     </header>
   );
 }

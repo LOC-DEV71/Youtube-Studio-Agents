@@ -12,6 +12,7 @@ const CONTENT: Record<string, string> = {
   "chay.bat": "one\ntwo\n",
   "docs/page.js": "demo",
 };
+const VERSION = "hyperframes/packages/studio/src/components/agent/version.ts";
 let root: string;
 let compare: object;
 const get = vi.fn(async (url: string) => {
@@ -43,7 +44,7 @@ it("fetches only what changed and plans it for the next start", async () => {
     ...Object.keys(CONTENT).map((name) => changed(name)),
     changed("hyperframes/packages/core/old.ts", "removed"),
   ]);
-  const state = await createUpdates(root, get).change({ act: "look" });
+  const state = await createUpdates(root, get).change({ act: "get" });
   expect(state).toMatchObject({ ready: true, latest: NEW, changes: ["feat: x"], error: undefined });
   expect(planOf()).toMatchObject({
     to: NEW,
@@ -65,20 +66,15 @@ it("plans nothing when a file is not what GitHub says it is", async () => {
   expect(existsSync(join(root, "cap-nhat/ke-hoach.json"))).toBe(false);
 });
 
-it("only tells when it is not to update by itself", async () => {
-  compare = ahead([changed("chay.bat")]);
+it("only tells of a new version until the person wants it", async () => {
+  CONTENT[VERSION] = 'export const APP_VERSION = "1.1";';
+  compare = ahead([changed("chay.bat"), changed(VERSION)]);
   const updates = createUpdates(root, get);
-  await updates.change({ act: "auto", on: false });
-  expect(await updates.change({ act: "look" })).toMatchObject({ latest: NEW, ready: false });
+  const told = await updates.change({ act: "look" });
+  expect(told).toMatchObject({ latest: NEW, version: "1.1", ready: false });
+  expect(existsSync(join(root, "cap-nhat"))).toBe(false);
   expect((await updates.change({ act: "get" })).ready).toBe(true);
-});
-
-it("does not try again by itself what could not be put in place", async () => {
-  compare = ahead([changed("chay.bat")]);
-  await createUpdates(root, get).change({ act: "get" });
-  rmSync(join(root, "cap-nhat/ke-hoach.json"));
-  writeFileSync(join(root, "cap-nhat/loi.json"), JSON.stringify({ to: NEW, message: "x" }));
-  expect((await createUpdates(root, get).change({ act: "look" })).ready).toBe(false);
+  delete CONTENT[VERSION];
 });
 
 it("stays away from a copy that is being developed, and from odd paths", async () => {
