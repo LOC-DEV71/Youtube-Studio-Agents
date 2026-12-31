@@ -876,6 +876,17 @@ class Server
             Directory.CreateDirectory(blank);
             File.Copy(Path.Combine(source, @"packages\cli\src\templates\blank\index.html"), Path.Combine(blank, "index.html"));
         }
+        // An update that was downloaded while the app ran goes in now, before anything uses the files.
+        string update = Path.Combine(Root, "cap-nhat.ps1");
+        if (File.Exists(update) && File.Exists(Path.Combine(Root, @"cap-nhat\ke-hoach.json")))
+        {
+            var ask = new ProcessStartInfo("powershell.exe", "-NoProfile -ExecutionPolicy Bypass -File \"" + update + "\"")
+            {
+                WorkingDirectory = Root,
+                UseShellExecute = false
+            };
+            using (var work = Process.Start(ask)) work.WaitForExit();
+        }
         string log = Path.Combine(Data, "nhat-ky-" + port + ".txt");
         try { File.WriteAllText(log, ""); }
         catch (IOException) { log = Path.Combine(Data, "nhat-ky-" + port + "-" + DateTime.Now.Ticks + ".txt"); }

@@ -39,6 +39,7 @@ Hoặc xem thử giao diện trên trình duyệt trước, bằng tiếng Việ
 | **Nhắc nhở** | Gói sắp gia hạn và việc lặp theo tuần, tháng, năm, có thông báo Windows |
 | **Điều khiển từ xa** | Nhắn AI và theo dõi tiến độ từ điện thoại |
 | **Khóa app** | Mật khẩu và khuôn mặt, nhận diện ngay trên máy |
+| **Tự cập nhật** | Tải bản mới từ repo này rồi thay vào lần mở app sau |
 
 <table>
 <tr>
@@ -146,6 +147,7 @@ Các bước chi tiết cho Google nằm trong [HUONG-DAN.md](HUONG-DAN.md#kết
 
 - Phim, cuộc chat và cài đặt nằm trên máy bạn, khóa nằm trong `%USERPROFILE%\.studio-lam-phim`. Tất cả đều không thuộc repo.
 - App không gửi thống kê sử dụng về HeyGen hay tác giả.
+- App hỏi GitHub vài lần mỗi ngày xem có bản mới không. Tắt được ở **Cài đặt → Cập nhật**.
 - Nội dung bạn chat được gửi tới hãng AI bạn chọn. Dịch vụ khác chỉ được gọi khi bạn dùng tới.
 - Các trợ lý AI chạy lệnh thật trên máy. Chỉ mở những phim bạn tin nguồn gốc.
 
@@ -168,6 +170,7 @@ Các bước chi tiết cho Google nằm trong [HUONG-DAN.md](HUONG-DAN.md#kết
 ```text
 Youtube-Studio-Agents
 ├─ INSTALL.bat, install.ps1     Bộ cài một lần bấm
+├─ cap-nhat.ps1                 Cài bản cập nhật đã tải
 ├─ chay-studio.bat              Chạy app trong trình duyệt
 ├─ docs                         Bản dùng thử, dựng từ packages/studio/demo
 ├─ hyperframes

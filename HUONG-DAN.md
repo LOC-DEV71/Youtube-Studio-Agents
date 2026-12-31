@@ -11,6 +11,7 @@ Cách cài nằm trong [README](README.vi.md). Trang này nói cách dùng app h
 - [Lưu phim lên Drive và dọn máy](#lưu-phim-lên-drive-và-dọn-máy)
 - [Kết nối Google Drive và YouTube](#kết-nối-google-drive-và-youtube)
 - [Điều khiển từ xa](#điều-khiển-từ-xa)
+- [Cập nhật](#cập-nhật)
 - [Khóa app](#khóa-app)
 - [Các thư mục](#các-thư-mục)
 - [Trước khi đăng video](#trước-khi-đăng-video)
@@ -92,6 +93,12 @@ App tự chạy `cloudflared`, không cần tài khoản Cloudflare. Địa ch�
 
 > [!WARNING]
 > Đừng tự chạy `cloudflared` với cổng 5190. Đó là cả app, có phim và file của bạn. App chỉ mở một cửa riêng cho điện thoại ở cổng 5196, máy chưa ghép thì không vào được.
+
+## Cập nhật
+
+**Cài đặt → Cập nhật** cho biết bản đang dùng, bản mới nhất và có gì mới. Bật **Tự cập nhật** thì app tự tải bản mới, rồi thay vào lần mở sau để không cắt ngang việc đang làm: tắt hẳn ở khay hệ thống rồi mở lại. Phim, đoạn chat và cài đặt giữ nguyên.
+
+Nếu cài không được, app tự quay về bản cũ. Tính năng này dành cho bản tải bằng file ZIP và mở bằng **Youtube Create**. Nếu dùng Git thì chạy `git pull`, `bun install` và `bun run build`. Nếu bạn tự sửa file của app thì bản mới sẽ ghi đè; file trước đó nằm trong `cap-nhat\cu` tới lần cập nhật sau.
 
 ## Khóa app
 

@@ -1143,3 +1143,4 @@ This reminder is no longer there. => Mục nhắc này không còn nữa.
 Say what to remind of. => Bạn ghi cần nhắc gì đã.
 Choose the day. => Bạn chọn ngày đã.
 Remind at most 60 days ahead. => Chỉ nhắc trước tối đa 60 ngày.
+Updates => Cập nhật

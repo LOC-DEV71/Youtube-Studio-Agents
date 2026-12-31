@@ -31,6 +31,7 @@ import { IdeasPage } from "./IdeasPage";
 import { ReminderCard, RemindersPage } from "./RemindersPage";
 import { useReminders } from "./reminderStore";
 import { SettingsPage } from "./SettingsPage";
+import { isNewer, useUpdates, watchUpdates } from "./updateStore";
 import { VideosPage } from "./VideosPage";
 
 const USAGE_EVERY = 5 * 60_000;
@@ -129,12 +130,15 @@ export function AppPages({ empty = false, children }: { empty?: boolean; childre
   const { page, provider, team } = useAgentStore();
   const { state: lock, error } = useLock();
   const due = useReminders(({ all }) => all.filter(({ now }) => now).length);
+  const newer = useUpdates(({ state }) => isNewer(state));
   // Studio needs the width, so there the bar keeps only its icons.
   const editing = page === "studio" && !empty;
   const [folded, fold] = useFolded("pages");
   const narrow = editing || folded;
   const unlocked = lock?.unlocked === true;
   const roomy = !unlocked || !editing;
+
+  useEffect(() => (unlocked ? watchUpdates() : undefined), [unlocked]);
 
   useEffect(() => {
     refreshLock().catch((failure) => useLock.setState({ error: messageOf(failure) }));
@@ -203,6 +207,13 @@ export function AppPages({ empty = false, children }: { empty?: boolean; childre
                     <span
                       role="img"
                       aria-label={`${due} việc đến hạn`}
+                      className={cn("assistant-dot", narrow && "absolute right-1 top-1")}
+                    />
+                  )}
+                  {id === "settings" && newer && (
+                    <span
+                      role="img"
+                      aria-label="Có bản mới"
                       className={cn("assistant-dot", narrow && "absolute right-1 top-1")}
                     />
                   )}

@@ -187,6 +187,17 @@
       thumbnail: { timesShown: 482000, clickedPercent: 7.1 },
     };
   };
+  const updates = {
+    current: "6d1a32e".padEnd(40, "0"),
+    date: iso(-3),
+    latest: "a41c9f2".padEnd(40, "0"),
+    changes: ["feat: remote control through Cloudflare", "fix: faster previews for long films"],
+    auto: false,
+    checked: now,
+    ready: false,
+    large: false,
+    busy: false,
+  };
   let reminders = [
     {
       id: "a",
@@ -370,6 +381,7 @@
       if (place === "films") return films;
       if (place === "videos") return videos;
       if (place === "reminders") return shown();
+      if (place === "updates") return updates;
       if (place === "job") return { job: null, running: false };
       if (place === "chats" && name) return chats.find(({ id }) => id === name);
       if (place === "chats")
@@ -393,6 +405,12 @@
     }
     if (place === "settings") return ((settings = data), {});
     if (place === "reminders") return changeReminder(data);
+    if (place === "updates") {
+      if (data.act === "auto") updates.auto = data.on;
+      if (data.act === "get") updates.ready = true;
+      updates.checked = Date.now();
+      return updates;
+    }
     if (place === "lock" && name === "state")
       return { enabled: false, face: false, recovery: null, unlocked: true };
     if (place === "remote" && name === "state")

@@ -28,6 +28,7 @@ import {
   showOnDrive,
 } from "./vite.agent.drive.mjs";
 import { changeReminder, listReminders } from "./vite.agent.reminders";
+import { updates } from "./vite.agent.updates";
 import {
   youtubePage,
   youtubePicture,
@@ -469,6 +470,8 @@ export async function library(
   }
   if (place === "reminders" && method === "GET") return listReminders();
   if (place === "reminders" && method === "POST") return changeReminder(JSON.parse(await body()));
+  if (place === "updates" && method === "GET") return updates.state();
+  if (place === "updates" && method === "POST") return updates.change(JSON.parse(await body()));
   if (place === "drive" && method === "GET" && !name) return driveStatus();
   if (place === "drive" && method === "POST" && !name) {
     return saveDriveCodes(JSON.parse(await body()));

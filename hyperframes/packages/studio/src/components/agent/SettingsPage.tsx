@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import {
   ArrowsClockwise,
+  DownloadSimple,
   GoogleDriveLogo,
   Images,
   LockKey,
@@ -19,6 +20,7 @@ import { UsageLeftList } from "./UsageLeftList";
 import { DriveSettings } from "./DriveSettings";
 import { LockSettings } from "./LockSettings";
 import { MyVoices } from "./MyVoices";
+import { UpdateSettings } from "./UpdateSettings";
 import { YoutubeNumbers } from "./YoutubeNumbers";
 import {
   elevenOptions,
@@ -698,6 +700,7 @@ const TABS: { id: string; title: string; icon: Icon; Body: () => ReactNode }[] =
   { id: "youtube", title: "YouTube", icon: YoutubeLogo, Body: YoutubeTab },
   { id: "drive", title: "Google Drive", icon: GoogleDriveLogo, Body: DriveSettings },
   { id: "lock", title: "App lock", icon: LockKey, Body: LockSettings },
+  { id: "updates", title: "Updates", icon: DownloadSimple, Body: UpdateSettings },
 ];
 
 /** A new topic is one more entry in TABS. */

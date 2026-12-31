@@ -17,6 +17,7 @@ giong-doc/
 node_modules/
 hyperframes/packages/studio/data/
 *.exe
+cap-nhat/
 *.log
 
 # lefthook tự tạo khi cài

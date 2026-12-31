@@ -9,6 +9,7 @@ For installation, see the [README](README.md). This page covers everyday use. Vi
 - [Back up to Drive and free disk space](#back-up-to-drive-and-free-disk-space)
 - [Connect Google Drive and YouTube](#connect-google-drive-and-youtube)
 - [Remote control](#remote-control)
+- [Updates](#updates)
 - [App lock](#app-lock)
 - [Folders](#folders)
 - [Before you publish a video](#before-you-publish-a-video)
@@ -92,6 +93,12 @@ The app runs `cloudflared` itself, so no Cloudflare account is needed. The addre
 
 > [!WARNING]
 > Do not run `cloudflared` on port 5190 yourself. That is the whole app, with your films and files. The app opens only a separate door for phones, on port 5196, which refuses anyone who has not paired.
+
+## Updates
+
+**Settings → Updates** (*Cập nhật*) shows your version, the latest one and what is new. With **Update automatically** (*Tự cập nhật*) on, the app downloads new versions by itself. They go in the next time it starts, so your work is never interrupted: quit from the system tray, then open the app again. Your films, chats and settings are not touched.
+
+If an update cannot be installed, the app goes back to the version you had. This works for copies downloaded as a ZIP and opened with **Youtube Create**. With a Git clone, use `git pull`, `bun install` and `bun run build`. Changes you made to the app's own files are overwritten; the previous files are kept in `cap-nhat\cu` until the next update.
 
 ## App lock
 

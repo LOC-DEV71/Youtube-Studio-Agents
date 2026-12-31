@@ -16,6 +16,7 @@ import { elevenLabsUsage } from "./vite.agent.elevenlabs.mjs";
 import { claudeUsage, codexUsage, type UsageLeft } from "./vite.agent.usage";
 import { createLock } from "./vite.agent.lock.mjs";
 import { createRemote, type Remote } from "./vite.agent.remote";
+import { updates } from "./vite.agent.updates";
 import { filmFolder } from "./vite.agent.films";
 import {
   IDEAS_DIR,
@@ -795,10 +796,12 @@ export function createAgentMiddleware(startedDir: string | undefined) {
   const quotas = quotaBook((member) => usage(member, startedDir ?? IDEAS_DIR));
   const lock = createLock(process.env.STUDIO_LOCK_DIR);
   // The server starts anew when its settings change: the gate of the one before has to go first.
-  const kept = globalThis as { studioRemote?: Remote };
+  const kept = globalThis as { studioRemote?: Remote; studioUpdates?: () => void };
   kept.studioRemote?.close();
   const remote = createRemote({ folder: process.env.STUDIO_LOCK_DIR });
   kept.studioRemote = remote;
+  kept.studioUpdates?.();
+  kept.studioUpdates = updates.watch();
   return async (req: IncomingMessage, res: ServerResponse, next: () => void): Promise<void> => {
     if (!req.url?.startsWith("/api/agent/")) return next();
     if (req.url.startsWith("/api/agent/face/") && isLoopbackHost(req.headers.host)) {
