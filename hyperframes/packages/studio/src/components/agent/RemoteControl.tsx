@@ -2,40 +2,17 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Check, Copy, DeviceMobile, X } from "@phosphor-icons/react";
 import { useStudioShellContext } from "../../contexts/StudioContext";
-import { qrcode } from "../../vendor/qrcode.mjs";
 import { Button, IconButton, Toggle, cn } from "../ui";
 import { useDialogBehavior } from "../ui/useDialogBehavior";
 import { messageOf } from "./agentStore";
 import { openFilmName } from "./filmActions";
 import { NAV_BUTTON } from "./navStyle";
+import { QrCode } from "./QrCode";
 import { RemoteChoices } from "./RemoteChoices";
+import { RemoteSignup } from "./RemoteSignup";
 import { refreshRemote, remoteAct, startRemoteHands, useExporting, useRemote } from "./remoteHands";
 
-const QUIET = 4;
 const LOOK_EVERY = 4000;
-
-function QrCode({ text }: { text: string }) {
-  const code = qrcode(0, "M");
-  code.addData(text);
-  code.make();
-  const count = code.getModuleCount();
-  let dark = "";
-  for (let row = 0; row < count; row++)
-    for (let column = 0; column < count; column++)
-      if (code.isDark(row, column)) dark += `M${column + QUIET} ${row + QUIET}h1v1h-1z`;
-  const size = count + 2 * QUIET;
-  return (
-    <svg
-      viewBox={`0 0 ${size} ${size}`}
-      shapeRendering="crispEdges"
-      role="img"
-      aria-label="Mã QR để ghép điện thoại"
-      className="w-56 rounded-xl bg-white text-black"
-    >
-      <path d={dark} fill="currentColor" />
-    </svg>
-  );
-}
 
 const day = (time: number) =>
   new Date(time).toLocaleString("vi-VN", { dateStyle: "short", timeStyle: "short" });
@@ -46,6 +23,7 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
   const [code, setCode] = useState<{ link: string; until: number } | null>(null);
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [signing, setSigning] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { requestClose } = useDialogBehavior({ open: true, onClose, containerRef: box });
   const known = status?.devices.length ?? 0;
@@ -110,8 +88,10 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
           <h2 className="flex-1 text-step-16 font-semibold text-text-0">Điều khiển từ xa</h2>
           <IconButton aria-label="Đóng" icon={<X size={16} />} onClick={requestClose} />
         </header>
-        {status && !status.ready ? (
-          <RemoteChoices />
+        {signing ? (
+          <RemoteSignup onBack={() => setSigning(false)} />
+        ) : status && !status.ready ? (
+          <RemoteChoices onSignUp={() => setSigning(true)} />
         ) : (
           <>
             <div className="flex items-center gap-3">
@@ -125,10 +105,25 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
                 onCommit={(on) => void flip(on)}
               />
             </div>
-            {status?.on && status.changing && (
-              <p className="text-step-12 text-text-1">
-                Địa chỉ đổi mỗi lần mở app, nên lần sau cần quét mã lại.
-              </p>
+            {status?.changing && (
+              <div className="flex items-center gap-3">
+                <p className="flex-1 text-step-12 text-text-1">
+                  Địa chỉ miễn phí đổi mỗi lần mở app, nên lần sau cần quét mã lại.
+                </p>
+                <Button size="sm" onClick={() => setSigning(true)}>
+                  Lấy địa chỉ riêng
+                </Button>
+              </div>
+            )}
+            {status?.until && (
+              <div className="flex items-center gap-3">
+                <p className="flex-1 text-step-12 text-text-1">
+                  {`Địa chỉ riêng dùng được tới ${day(status.until)}.`}
+                </p>
+                <Button size="sm" onClick={() => setSigning(true)}>
+                  Gia hạn
+                </Button>
+              </div>
             )}
             <p className="text-step-12 text-text-2">
               Điện thoại nhắn được trợ lý, mở phim và đoạn chat, xem tiến độ xuất. Phim và tin nhắn
@@ -136,14 +131,14 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
             </p>
           </>
         )}
-        {status?.on && status.linked && !code && (
+        {!signing && status?.on && status.linked && !code && (
           <Button variant="primary" disabled={busy} onClick={() => void pair()}>
             Ghép điện thoại
           </Button>
         )}
-        {status?.on && code && (
+        {!signing && status?.on && code && (
           <div className="flex flex-col items-center gap-3">
-            <QrCode text={code.link} />
+            <QrCode text={code.link} label="Mã QR để ghép điện thoại" />
             <p className="text-center text-step-12 text-text-2">
               Mở camera điện thoại, quét mã rồi bấm vào đường dẫn. Mã dùng một lần, trong 5 phút.
               Đừng gửi cho người khác.
@@ -160,7 +155,7 @@ function RemoteDialog({ onClose }: { onClose: () => void }) {
             </Button>
           </div>
         )}
-        {known > 0 && (
+        {!signing && known > 0 && (
           <section className="flex flex-col gap-2">
             <h3 className="text-step-12 font-semibold text-text-0">Máy đã ghép</h3>
             <ul className="flex flex-col gap-2">

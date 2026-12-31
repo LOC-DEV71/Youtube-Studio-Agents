@@ -88,6 +88,8 @@ Message the AI, open films and follow exports from your phone. Films and chats s
 
 The app runs `cloudflared` itself, so no Cloudflare account is needed. The address changes each time the app starts, so scan a new code then. The traffic passes through Cloudflare's servers.
 
+**Prefer not to install anything?** Choose **Sign up** instead: about 1 USD (26,000 VND) for 30 days, which also supports the author. You get an address that stays the same, so your phone stays paired. It is paid once by QR code and never renews by itself. The code only works with **Vietnamese bank apps**. This traffic passes through the author's server, which passes it on without storing it.
+
 > [!WARNING]
 > Do not run `cloudflared` on port 5190 yourself. That is the whole app, with your films and files. The app opens only a separate door for phones, on port 5196, which refuses anyone who has not paired.
 

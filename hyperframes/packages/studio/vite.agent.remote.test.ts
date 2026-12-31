@@ -216,3 +216,30 @@ it("goes over Cloudflare when there is no server, and forgets phones when the ad
 it("opens only the phone's door through Cloudflare", () => {
   expect(quickArgs(5196, "x.yml").slice(-2)).toEqual(["--url", "http://127.0.0.1:5196"]);
 });
+
+it("moves to a paid address when the money has come, and leaves it when its time is over", async () => {
+  remote.close();
+  rmSync(join(folder, "cau-noi.json"));
+  const bought = { ...bridge, address: "mine.example", port: 20_001, until: Date.now() + 60_000 };
+  const order = { qr: "QR", amount: 26_000, days: 30, until: Date.now() + 60_000 };
+  let come = false;
+  const signup = {
+    shown: () => order,
+    order: async () => order,
+    paid: async () => (come ? bought : null),
+  };
+  remote = createRemote({ folder, port: PORT, tunnel, find: () => null, signup });
+  const state = async () => (await remote.act("state", {})) as RemoteStatus;
+  expect(await remote.act("order", {})).toEqual({ order });
+  expect(await remote.act("paid", {})).toEqual({ paid: false });
+  expect((await state()).ready).toBe(false);
+  come = true;
+  expect(await remote.act("paid", {})).toEqual({ paid: true });
+  await vi.waitFor(() => expect(tunnel).toHaveBeenCalledWith(bought, PORT, folder));
+  expect(await state()).toMatchObject({ on: true, ready: true, changing: false });
+  expect((await call("/ping", undefined, { host: "mine.example" })).code).toBe(200);
+  expect(tunnelArgs(bought, 5196, folder)).toContain("127.0.0.1:20001:127.0.0.1:5196");
+  bought.until = Date.now() - 1;
+  expect(await state()).toMatchObject({ ready: false, linked: false });
+  await expect(call("/ping", undefined, { host: "mine.example" })).rejects.toThrow();
+});

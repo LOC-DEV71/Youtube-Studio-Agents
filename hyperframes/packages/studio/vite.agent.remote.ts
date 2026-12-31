@@ -19,6 +19,7 @@ import { listFilms } from "./vite.agent.films";
 import { CHAT_ID, VIDEO, listChats, listVideos, sendVideo } from "./vite.agent.library";
 import type { JobInfo } from "./vite.agent.job";
 import { findCloudflared, startQuick } from "./vite.agent.quick";
+import { createSignup } from "./vite.agent.signup";
 import { startTunnel, type Bridge } from "./vite.agent.tunnel";
 
 const PORT = 5196;
@@ -63,6 +64,8 @@ export interface RemoteStatus {
   ready: boolean;
   /** The address is new at each start, so phones have to be paired again. */
   changing: boolean;
+  /** When the paid address ends, if this computer has one. */
+  until?: number;
   /** The phone's address answers from outside. */
   linked: boolean;
   error?: string;
@@ -121,6 +124,7 @@ export function createRemote({
   tunnel: makeTunnel = startTunnel,
   quick: makeQuick = startQuick,
   find = findCloudflared,
+  signup = createSignup(folder),
 } = {}) {
   const file = join(folder, "dieu-khien.json");
   const nonce = randomUUID();
@@ -143,7 +147,9 @@ export function createRemote({
   let error: string | undefined;
   let checked = { at: 0, linked: false };
   /** The name phones open, without https://. A quick tunnel's is known only once it runs. */
-  let address: string | null = bridge?.address ?? null;
+  let address: string | null = null;
+  /** The server to go through, unless what was paid for has ended. */
+  const server = () => (bridge && (bridge.until ?? Infinity) > Date.now() ? bridge : null);
   let studioPort = 0;
   let window: { id: string; page: ServerResponse } | undefined;
   /** The window's last word on each thing it shows. */
@@ -339,8 +345,10 @@ export function createRemote({
   }
 
   function open(): void {
-    const program = bridge ? null : find();
-    if (gate || (!bridge && !program)) return;
+    const way = server();
+    const program = way ? null : find();
+    if (gate || (!way && !program)) return;
+    address = way?.address ?? null;
     error = undefined;
     const mine = createServer((req, res) => {
       answer(req, res).catch(() => {
@@ -356,7 +364,7 @@ export function createRemote({
     });
     mine.listen(port, "127.0.0.1", () => {
       if (gate !== mine) return;
-      if (bridge) tunnel = makeTunnel(bridge, port, folder);
+      if (way) tunnel = makeTunnel(way, port, folder);
       else if (program) tunnel = makeQuick(program, port, folder, moved);
     });
   }
@@ -368,7 +376,7 @@ export function createRemote({
     gate?.close();
     gate?.closeAllConnections();
     gate = undefined;
-    address = bridge?.address ?? null;
+    address = null;
     code = null;
     checked = { at: 0, linked: false };
   }
@@ -395,8 +403,9 @@ export function createRemote({
     }));
     return {
       on: kept.on,
-      ready: Boolean(bridge ?? find()),
-      changing: !bridge,
+      ready: Boolean(server() ?? find()),
+      changing: !server(),
+      until: server()?.until,
       linked: checked.linked,
       error,
       devices,
@@ -407,6 +416,7 @@ export function createRemote({
   async function act(action: string, data: Record<string, unknown>): Promise<unknown> {
     if (action === "state") {
       // cloudflared may have been installed after the switch was turned on.
+      if (bridge && !server() && address === bridge.address) close();
       if (kept.on && !error) open();
       await check();
       return status();
@@ -417,6 +427,22 @@ export function createRemote({
       if (kept.on) open();
       else close();
       return status();
+    }
+    if (action === "order") return { order: await signup.order() };
+    if (action === "paid") {
+      const bought = await signup.paid();
+      if (!bought) return { paid: false };
+      // A longer stay at the same address: phones that are in stay in.
+      const same = gate && address === bought.address;
+      bridge = bought;
+      if (!same) {
+        close();
+        kept = { on: true, devices: [] };
+        save();
+        error = undefined;
+        open();
+      }
+      return { paid: true };
     }
     if (action === "pair") {
       if (!gate || !address) throw new Error("Turn remote control on first.");

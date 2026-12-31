@@ -11,12 +11,20 @@ export interface Bridge {
   user: string;
   /** A key file in the same folder. */
   key: string;
+  /** This computer's own door on the server, when it is not the usual one. */
+  port?: number;
+  /** When a paid address ends. A server of one's own has no end. */
+  until?: number;
 }
 
 const FIRST_WAIT = 2000;
 const LONGEST_WAIT = 30_000;
 
-export function tunnelArgs({ host, user, key }: Bridge, port: number, folder: string): string[] {
+export function tunnelArgs(
+  { host, user, key, port: door }: Bridge,
+  port: number,
+  folder: string,
+): string[] {
   const options = [
     "BatchMode=yes",
     "IdentitiesOnly=yes",
@@ -28,7 +36,7 @@ export function tunnelArgs({ host, user, key }: Bridge, port: number, folder: st
     "StrictHostKeyChecking=yes",
     `UserKnownHostsFile="${join(folder, "cau-noi.known_hosts")}"`,
   ];
-  const way = `127.0.0.1:${port}:127.0.0.1:${port}`;
+  const way = `127.0.0.1:${door ?? port}:127.0.0.1:${port}`;
   const file = join(folder, key);
   return [
     "-N",

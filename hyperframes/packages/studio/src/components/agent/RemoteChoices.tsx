@@ -2,8 +2,6 @@ import { useState } from "react";
 import { ArrowLeft, Check, Coffee, Copy, Terminal } from "@phosphor-icons/react";
 import { Button } from "../ui";
 
-/** Where to sign up for the paid way. While it is empty the choice says it is not open yet. */
-const SIGN_UP = "";
 const INSTALL = "winget install --id Cloudflare.cloudflared";
 const CARD =
   "flex w-full items-center gap-3 rounded-2xl border border-border-strong bg-bg-1 p-4 text-left";
@@ -49,35 +47,25 @@ function Guide({ onBack }: { onBack: () => void }) {
 }
 
 /** For a computer without a way out yet: the two ways to get one. */
-export function RemoteChoices() {
+export function RemoteChoices({ onSignUp }: { onSignUp: () => void }) {
   const [guide, setGuide] = useState(false);
   if (guide) return <Guide onBack={() => setGuide(false)} />;
-  const paid = (
-    <>
-      <Coffee size={28} aria-hidden className="shrink-0 text-accent-ink" />
-      <span className="min-w-0 flex-1">
-        <span className="block text-step-13 font-semibold text-text-0">Đăng ký, giá 1 USD</span>
-        <span className="block text-step-12 text-text-2">
-          Ủng hộ một tách cà phê, không phải tự cài gì
-        </span>
-      </span>
-    </>
-  );
   return (
     <div className="flex flex-col gap-3">
       <p className="text-step-13 text-text-1">
         Để điện thoại vào được từ bên ngoài, máy này cần một đường nối. Chọn một cách:
       </p>
-      {SIGN_UP ? (
-        <a href={SIGN_UP} target="_blank" rel="noreferrer" className={`${CARD} hover:bg-hover`}>
-          {paid}
-        </a>
-      ) : (
-        <div className={CARD}>
-          {paid}
-          <span className="shrink-0 text-step-11 text-text-2">Sắp mở</span>
-        </div>
-      )}
+      <button type="button" onClick={onSignUp} className={`${CARD} cursor-pointer hover:bg-hover`}>
+        <Coffee size={28} aria-hidden className="shrink-0 text-accent-ink" />
+        <span className="min-w-0 flex-1">
+          <span className="block text-step-13 font-semibold text-text-0">
+            Đăng ký, giá 1 USD cho 30 ngày
+          </span>
+          <span className="block text-step-12 text-text-2">
+            Ủng hộ một tách cà phê, không phải cài gì, trả qua ngân hàng Việt Nam
+          </span>
+        </span>
+      </button>
       <button
         type="button"
         onClick={() => setGuide(true)}

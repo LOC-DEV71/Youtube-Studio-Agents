@@ -88,6 +88,8 @@ Nhắn AI, mở phim và xem tiến độ xuất từ điện thoại. Phim và 
 
 App tự chạy `cloudflared`, không cần tài khoản Cloudflare. Địa chỉ đổi mỗi lần mở app nên lúc đó cần quét mã mới. Dữ liệu gửi qua lại sẽ đi qua máy chủ của Cloudflare.
 
+**Không muốn cài gì?** Chọn **Đăng ký**: 26.000đ (khoảng 1 USD) cho 30 ngày, cũng là ủng hộ tác giả. Bạn có địa chỉ riêng cố định nên điện thoại không phải quét lại. Trả một lần bằng mã QR, không tự gia hạn, chỉ dùng được **app ngân hàng Việt Nam**. Dữ liệu gửi qua lại sẽ đi qua máy chủ của tác giả, máy chủ chỉ chuyển tiếp, không lưu.
+
 > [!WARNING]
 > Đừng tự chạy `cloudflared` với cổng 5190. Đó là cả app, có phim và file của bạn. App chỉ mở một cửa riêng cho điện thoại ở cổng 5196, máy chưa ghép thì không vào được.
 

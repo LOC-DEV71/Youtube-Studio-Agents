@@ -1,4 +1,4 @@
-import{N as an}from"./index-DP4599Ht.js";/*!
+import{N as an}from"./index-DJuf2EIB.js";/*!
  * Copyright (c) 2026-present, Vanilagy and contributors
  *
  * This Source Code Form is subject to the terms of the Mozilla Public
