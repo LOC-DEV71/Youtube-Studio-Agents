@@ -40,6 +40,7 @@ Or try the interface in your browser first, in English or Vietnamese. It uses sa
 | **YouTube analytics** | Several channels, daily views and the moments viewers leave. Read-only: it never posts or changes anything |
 | **Google Drive** | Backs up finished films, verifies every file before freeing disk space, and brings films back on request |
 | **Reminders** | Renewals and weekly, monthly or yearly tasks, with Windows notifications |
+| **Notes** | Plain notes that save as you type, with search and pins. Kaori can read them and write in them |
 | **Remote control** | Message the AI and follow progress from your phone |
 | **App lock** | Password and face unlock, recognised locally |
 | **Updates** | Tells you when this repository has a new version. Press **Update** and it goes in the next time the app starts |

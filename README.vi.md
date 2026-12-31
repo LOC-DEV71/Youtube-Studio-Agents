@@ -37,6 +37,7 @@ Hoặc xem thử giao diện trên trình duyệt trước, bằng tiếng Việ
 | **Phân tích YouTube** | Nhiều kênh, lượt xem từng ngày, chỗ người xem bỏ đi. Chỉ đọc, không đăng hay sửa gì |
 | **Google Drive** | Lưu phim đã xong, so từng file rồi mới dọn máy, lấy về khi cần |
 | **Nhắc nhở** | Gói sắp gia hạn và việc lặp theo tuần, tháng, năm, có thông báo Windows |
+| **Ghi chú** | Viết tới đâu lưu tới đó, tìm và ghim được. Kaori đọc và ghi giúp được |
 | **Điều khiển từ xa** | Nhắn AI và theo dõi tiến độ từ điện thoại |
 | **Khóa app** | Mật khẩu và khuôn mặt, nhận diện ngay trên máy |
 | **Cập nhật** | Báo khi repo này có bản mới. Bấm **Cập nhật** thì app tải về rồi thay vào lần mở sau |

@@ -8,6 +8,7 @@ import {
   Lightbulb,
   LockKey,
   MonitorPlay,
+  NotePencil,
   type Icon as IconType,
 } from "@phosphor-icons/react";
 import { TEAM } from "../../../vite.agent.team";
@@ -28,6 +29,7 @@ import { AssistantPage } from "./AssistantPage";
 import { AssistantButtons } from "./AssistantButtons";
 import { HomePage } from "./HomePage";
 import { IdeasPage } from "./IdeasPage";
+import { NotesPage } from "./NotesPage";
 import { ReminderCard, RemindersPage } from "./RemindersPage";
 import { useReminders } from "./reminderStore";
 import { SettingsPage } from "./SettingsPage";
@@ -43,6 +45,7 @@ const PAGES: { id: AppPage; title: string; icon: IconType }[] = [
   { id: "videos", title: "Finished videos", icon: MonitorPlay },
   { id: "analysis", title: "Analysis", icon: ChartLineUp },
   { id: "reminders", title: "Reminders", icon: Bell },
+  { id: "notes", title: "Notes", icon: NotePencil },
   { id: "settings", title: "Settings", icon: GearSix },
 ];
 
@@ -53,6 +56,7 @@ const BODIES: Record<Exclude<AppPage, "studio">, () => ReactNode> = {
   videos: VideosPage,
   analysis: AnalysisPage,
   reminders: RemindersPage,
+  notes: NotesPage,
   settings: SettingsPage,
 };
 

@@ -23,6 +23,7 @@ export type AppPage =
   | "videos"
   | "analysis"
   | "reminders"
+  | "notes"
   | "settings";
 
 export interface YoutubeSettings {

@@ -35,6 +35,7 @@ Cách cài nằm trong [README](README.vi.md). Trang này nói cách dùng app h
 | **Video đã xong** | Xem lại video, mở phim gốc hoặc bản trên Drive |
 | **Phân tích** | Chọn kênh và khoảng thời gian, bấm vào một video để thấy người xem bỏ đi ở đâu |
 | **Nhắc nhở** | Thêm, sửa, đánh dấu xong. App nhắc theo ngày, không theo giờ |
+| **Ghi chú** | Viết gì cũng được, app tự lưu, dòng đầu là tên. Tìm, ghim, xóa và hoàn tác được |
 | **Cài đặt** | AI, hình và video, phong cách phim, giọng đọc, YouTube, Google Drive, khóa app |
 
 ## Nói gì với Kaori
@@ -114,7 +115,7 @@ App tự tạo các thư mục này ở thư mục gốc, và Git bỏ qua chún
 |---|---|
 | `phim\` | Mỗi phim một thư mục. Nguồn và giấy phép hình ảnh nằm ở `assets\NGUON.txt` |
 | `y-tuong\` | Các cuộc chat, kịch bản, ghi chú |
-| `tro-ly\` | Trí nhớ của Kaori và danh sách nhắc nhở |
+| `tro-ly\` | Trí nhớ của Kaori, danh sách nhắc nhở và ghi chú |
 | `kho-do\` | Hình, âm thanh dùng lại được cho phim sau |
 | `cai-dat.json` | Cài đặt của app, không chứa khóa |
 

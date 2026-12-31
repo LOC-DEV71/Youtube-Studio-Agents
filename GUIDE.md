@@ -33,6 +33,7 @@ For installation, see the [README](README.md). This page covers everyday use. Vi
 | **Finished videos** (*Video đã xong*) | Watch exports, open the film behind them or their copy on Drive |
 | **Analytics** (*Phân tích*) | Choose a channel and period. Click a video to see where viewers leave |
 | **Reminders** (*Nhắc nhở*) | Add, edit and tick off. Reminders work by day, not by the hour |
+| **Notes** (*Ghi chú*) | Write anything; it saves as you type and the first line is the title. Search, pin, delete and undo |
 | **Settings** (*Cài đặt*) | AIs, pictures and video, film style, narration, YouTube, Google Drive and app lock |
 
 ## What to ask Kaori
@@ -114,7 +115,7 @@ The app creates these in its main folder, and Git ignores them:
 |---|---|
 | `phim\` | One folder per film. Media sources and licences are listed in `assets\NGUON.txt` |
 | `y-tuong\` | Idea chats, scripts and notes |
-| `tro-ly\` | Kaori's memory and your reminders |
+| `tro-ly\` | Kaori's memory, your reminders and your notes |
 | `kho-do\` | Pictures and sounds to reuse in later films |
 | `cai-dat.json` | App settings, without keys |
 

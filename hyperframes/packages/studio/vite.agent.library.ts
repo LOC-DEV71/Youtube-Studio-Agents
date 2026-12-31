@@ -27,6 +27,7 @@ import {
   saveDriveCodes,
   showOnDrive,
 } from "./vite.agent.drive.mjs";
+import { changeNote, listNotes } from "./vite.agent.notes";
 import { changeReminder, listReminders } from "./vite.agent.reminders";
 import { updates } from "./vite.agent.updates";
 import {
@@ -468,6 +469,8 @@ export async function library(
     const { account, words } = JSON.parse(await body());
     return openChrome(name, account, words);
   }
+  if (place === "notes" && method === "GET") return listNotes();
+  if (place === "notes" && method === "POST") return changeNote(JSON.parse(await body()));
   if (place === "reminders" && method === "GET") return listReminders();
   if (place === "reminders" && method === "POST") return changeReminder(JSON.parse(await body()));
   if (place === "updates" && method === "GET") return updates.state();

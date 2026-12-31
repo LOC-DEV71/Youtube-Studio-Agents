@@ -522,6 +522,29 @@ const OFFICE_TOOLS = [
     },
   },
   {
+    name: "notes",
+    description:
+      "The person's own notes from the page Ghi chú: all of them cut short, or one in full by its id.",
+    inputSchema: { type: "object", properties: { id: { type: "string" } } },
+  },
+  {
+    name: "change_note",
+    description:
+      "Write in the person's notes. add puts lines at the end of one; save starts a new one, or with an id replaces its whole text, so read it in full first. remove only when the person asks: it cannot be undone.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        act: { type: "string", enum: ["save", "add", "pin", "remove"] },
+        id: { type: "string", description: "Leave out to start a new one" },
+        text: {
+          type: "string",
+          description: "Plain text, in Vietnamese; the first line is the title. Never a password",
+        },
+      },
+      required: ["act"],
+    },
+  },
+  {
     name: "stop_film_work",
     description: "Stop the film or idea work that is running now. What was done stays.",
     inputSchema: { type: "object", properties: {} },
@@ -534,6 +557,8 @@ const OFFICE = {
   stop_film_work: "stop",
   reminders: "reminders",
   change_reminder: "remind",
+  notes: "notes",
+  change_note: "note",
 };
 
 const TOOLS = [

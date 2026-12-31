@@ -192,7 +192,7 @@
     date: iso(-3),
     latest: "a41c9f2".padEnd(40, "0"),
     changes: ["feat: remote control through Cloudflare", "fix: faster previews for long films"],
-    version: "1.1",
+    version: "1.2",
     checked: now,
     ready: false,
     large: false,
@@ -246,6 +246,41 @@
       reminders = [...others, { ...old, due: next.toLocaleDateString("sv-SE") }];
     } else reminders = others;
     return shown();
+  };
+
+  let notes = [
+    {
+      id: "n1",
+      text: t(
+        "Ideas for later\nThe lighthouse nobody could leave\nA city under the lake\nWhy the old map shows an island that is not there",
+        "Ý tưởng để dành\nNgọn hải đăng không ai rời được\nThành phố dưới đáy hồ\nVì sao bản đồ cổ có hòn đảo không tồn tại",
+      ),
+      pinned: true,
+      changed: now - 2 * DAY,
+    },
+    {
+      id: "n2",
+      text: t(
+        "Before publishing\n- Listen once with headphones\n- Check the thumbnail on a phone\n- Add the sources",
+        "Trước khi đăng\n- Nghe lại một lần bằng tai nghe\n- Xem ảnh bìa trên điện thoại\n- Ghi nguồn",
+      ),
+      pinned: false,
+      changed: now - DAY / 3,
+    },
+  ];
+  const inOrder = () => notes.sort((a, b) => b.pinned - a.pinned || b.changed - a.changed);
+  const changeNote = ({ act, id, text, pinned }) => {
+    const old = notes.find((one) => one.id === id);
+    const others = notes.filter((one) => one !== old);
+    if (act === "remove") {
+      notes = others;
+      return { notes };
+    }
+    const next = old
+      ? { ...old, ...(act === "pin" ? { pinned: !old.pinned } : { text, changed: Date.now() }) }
+      : { id: String(Math.random()), text, pinned: pinned === true, changed: Date.now() };
+    notes = [...others, next];
+    return { notes: inOrder(), id: next.id };
   };
 
   /** A drawn stand-in for a thumbnail: a night sky, a moon and hills in the colours of `name`. */
@@ -381,6 +416,7 @@
       if (place === "films") return films;
       if (place === "videos") return videos;
       if (place === "reminders") return shown();
+      if (place === "notes") return inOrder();
       if (place === "updates") return updates;
       if (place === "job") return { job: null, running: false };
       if (place === "chats" && name) return chats.find(({ id }) => id === name);
@@ -405,6 +441,7 @@
     }
     if (place === "settings") return ((settings = data), {});
     if (place === "reminders") return changeReminder(data);
+    if (place === "notes") return changeNote(data);
     if (place === "updates") {
       if (data.act === "get") updates.ready = true;
       updates.checked = Date.now();

@@ -4,6 +4,7 @@ import { join } from "node:path";
 import type { AgentEvent } from "./vite.agent.events";
 import { filmFolder, listFilms } from "./vite.agent.films";
 import type { Job } from "./vite.agent.job";
+import { changeNote, listNotes } from "./vite.agent.notes";
 import { changeReminder, listReminders } from "./vite.agent.reminders";
 import { listChats, listVideos, readChat, type SavedMessage } from "./vite.agent.library";
 
@@ -69,6 +70,16 @@ async function overview(job: Job | undefined) {
   };
 }
 
+/** All notes in short, or one in full. */
+async function notes(id: unknown) {
+  const all = await listNotes();
+  if (id === undefined)
+    return { notes: all.map((one) => ({ ...one, text: short(one.text, 400) })) };
+  const note = all.find((one) => one.id === id);
+  if (!note) throw new Error("This note is no longer there.");
+  return { note };
+}
+
 /** What Kaori keeps in mind over all chats, in a file Kaori writes. */
 export async function remembered(folder: string): Promise<string> {
   const text = await readFile(join(folder, "tri-nho/ghi-nho.md"), "utf8").catch(() => "");
@@ -90,6 +101,8 @@ export async function office(
   if (what === "overview") return overview(job);
   if (what === "reminders") return { now: when(Date.now()), reminders: await listReminders() };
   if (what === "remind") return { reminders: await changeReminder(wish) };
+  if (what === "notes") return notes(wish.id);
+  if (what === "note") return { id: (await changeNote(wish)).id, said: "Kept." };
   if (what === "stop") {
     if (!job?.running()) return { said: "Nothing was running." };
     job.stop();
