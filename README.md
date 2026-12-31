@@ -2,91 +2,94 @@
 
 # Youtube Create
 
-**Xưởng làm phim YouTube bằng AI, chạy ngay trên máy Windows của bạn.**
+**An AI film studio for YouTube that runs on your own Windows PC.**
 
-Từ một câu chat đến video hoàn chỉnh: ý tưởng, kịch bản, hình ảnh, giọng đọc, dựng phim, xuất MP4.
+From one chat message to a finished video: idea, script, visuals, narration, editing and MP4 export.
 
-<a href="https://github.com/LOC-DEV71/Youtube-Studio-Agents/archive/refs/heads/main.zip"><img src="anh/tai-windows.svg" alt="Tải về cho Windows 10 và 11" width="340"></a>
+<a href="https://github.com/LOC-DEV71/Youtube-Studio-Agents/archive/refs/heads/main.zip"><img src="images/download-windows.svg" alt="Download for Windows 10 and 11" width="340"></a>
 
-Giải nén, bấm đúp <b>CAI-DAT.bat</b>, app tự cài phần còn lại.
+Unzip it and double-click <b>INSTALL.bat</b>. It sets up the rest.
 
 ![Windows 10 | 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 ![Node.js 22.19+](https://img.shields.io/badge/Node.js-22.19%2B-339933)
 ![Bun](https://img.shields.io/badge/Bun-workspace-000000)
 ![License Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue)
 
-[Cài đặt](#cài-đặt) · [Làm phim đầu tiên](#làm-phim-đầu-tiên) · [Cấu hình](#cấu-hình) · [Xử lý sự cố](#xử-lý-sự-cố) · [Hướng dẫn sử dụng](HUONG-DAN.md)
+**English** · [Tiếng Việt](README.vi.md)
 
-<img src="anh/kaori.png" alt="Trang Thư ký Kaori" width="900">
+[Install](#install) · [Your first film](#your-first-film) · [Configuration](#configuration) · [Troubleshooting](#troubleshooting) · [User guide](GUIDE.md)
+
+<img src="images/kaori.png" alt="The Kaori assistant page" width="900">
 
 </div>
 
-> **English:** Youtube Create is a Vietnamese-language Windows studio for making YouTube videos with AI agents (Claude, Codex, Gemini, DeepSeek). It is built on [HyperFrames](https://github.com/heygen-com/hyperframes).
+> [!IMPORTANT]
+> The app's interface and its assistants currently speak **Vietnamese**. Films can be made in other languages, including English. This documentation gives the Vietnamese label next to each English name.
 
-## Tính năng
+## Features
 
 | | |
 |---|---|
-| **Thư ký Kaori** | Nắm tình hình mọi phim, giao việc cho AI của từng phim, trả lời câu hỏi, ghi nhớ thói quen của bạn |
-| **Nhiều AI phối hợp** | Claude, Codex và Gemini tự gọi nhau khi một bên sắp hết hạn mức. DeepSeek chỉ chạy khi bạn chọn |
-| **Studio** | Dòng thời gian, xem trước, phụ đề, âm thanh, 3D, kiểm lỗi tự động, xuất MP4 |
-| **Giọng đọc** | ElevenLabs, hoặc Kokoro miễn phí chạy trên máy |
-| **Kho hình và âm thanh** | Wikimedia Commons, NASA, Internet Archive, Google Flow, Freesound (chỉ CC0). Nguồn và giấy phép được ghi lại |
-| **Phân tích YouTube** | Nhiều kênh, lượt xem từng ngày, chỗ người xem bỏ đi. Chỉ đọc, không đăng hay sửa gì |
-| **Google Drive** | Lưu phim đã xong, so từng file rồi mới dọn máy, lấy về khi cần |
-| **Nhắc nhở** | Gói sắp gia hạn và việc lặp theo tuần, tháng, năm, có thông báo Windows |
-| **Điều khiển từ xa** | Nhắn AI và theo dõi tiến độ từ điện thoại |
-| **Khóa app** | Mật khẩu và khuôn mặt, nhận diện ngay trên máy |
+| **Kaori, your secretary** | Knows the state of every film, hands work to each film's assistant, answers questions and remembers your habits |
+| **A team of AIs** | Claude, Codex and Gemini step in for each other when one is close to its usage limit. DeepSeek runs only when you choose it |
+| **Studio** | Timeline, live preview, captions, sound, 3D, automatic checks and MP4 export |
+| **Narration** | ElevenLabs, or Kokoro for free on your own machine |
+| **Media sources** | Wikimedia Commons, NASA, Internet Archive, Google Flow and Freesound (CC0 only). Sources and licences are recorded |
+| **YouTube analytics** | Several channels, daily views and the moments viewers leave. Read-only: it never posts or changes anything |
+| **Google Drive** | Backs up finished films, verifies every file before freeing disk space, and brings films back on request |
+| **Reminders** | Renewals and weekly, monthly or yearly tasks, with Windows notifications |
+| **Remote control** | Message the AI and follow progress from your phone |
+| **App lock** | Password and face unlock, recognised locally |
 
 <table>
 <tr>
-<td><img src="anh/phan-tich.png" alt="Trang Phân tích với số liệu mẫu"></td>
-<td><img src="anh/nhac-nho.png" alt="Trang Nhắc nhở với dữ liệu mẫu"></td>
+<td><img src="images/analytics.png" alt="The Analytics page with sample data"></td>
+<td><img src="images/reminders.png" alt="The Reminders page with sample data"></td>
 </tr>
 <tr>
-<td align="center">Phân tích kênh (số liệu mẫu)</td>
-<td align="center">Nhắc nhở (dữ liệu mẫu)</td>
+<td align="center">Channel analytics (sample data)</td>
+<td align="center">Reminders (sample data)</td>
 </tr>
 </table>
 
-## Cài đặt
+## Install
 
-1. [**Tải file ZIP**](https://github.com/LOC-DEV71/Youtube-Studio-Agents/archive/refs/heads/main.zip) rồi giải nén vào thư mục ngắn, ví dụ `C:\YoutubeCreate`.
-2. Bấm đúp **`CAI-DAT.bat`**.
-3. Mở app bằng biểu tượng **Youtube Create** ngoài Desktop.
+1. [**Download the ZIP**](https://github.com/LOC-DEV71/Youtube-Studio-Agents/archive/refs/heads/main.zip) and unzip it into a short path such as `C:\YoutubeCreate`.
+2. Double-click **`INSTALL.bat`**.
+3. Open **Youtube Create** from your Desktop.
 
-Bộ cài tự thêm Node.js, Bun, FFmpeg và Google Chrome nếu máy chưa có (qua `winget`), tải thư viện, build app và tạo lối tắt. Cần mạng Internet và mất vài phút. Chạy lại được nếu giữa chừng bị lỗi.
+The installer adds Node.js, Bun, FFmpeg and Google Chrome if they are missing (through `winget`), downloads the libraries, builds the app and creates a shortcut. It needs an internet connection and takes a few minutes. If it stops halfway, run it again.
 
 > [!NOTE]
-> Windows có thể hiện cảnh báo với file tải từ mạng. Bộ cài chưa có chữ ký số, bạn có thể đọc trước nội dung trong [`cai-dat.ps1`](cai-dat.ps1). Đừng chuyển hay xóa thư mục sau khi cài, vì app chạy từ đó.
+> Windows may warn you about files downloaded from the internet. The installer is not code-signed, and you can read what it does in [`install.ps1`](install.ps1). Keep the folder where it is afterwards, because the app runs from it.
 
-### Kết nối AI
+### Connect an AI
 
-App cần **ít nhất một AI**:
+You need **at least one**:
 
-| AI | Cách kết nối |
+| AI | How to connect |
 |---|---|
-| Claude | Cài [Claude Code](https://claude.com/claude-code), chạy `claude` và đăng nhập |
-| Codex | Cài [Codex CLI](https://github.com/openai/codex), chạy `codex` và đăng nhập |
-| Gemini | Cài [Antigravity](https://antigravity.google/download) kèm lệnh `agy`, chạy `agy` và đăng nhập |
-| DeepSeek | Cài Claude Code (không cần đăng nhập), rồi nhập khóa API trong app. Tính tiền theo lượng dùng |
+| Claude | Install [Claude Code](https://claude.com/claude-code), run `claude` and sign in |
+| Codex | Install [Codex CLI](https://github.com/openai/codex), run `codex` and sign in |
+| Gemini | Install [Antigravity](https://antigravity.google/download) with its `agy` command, run `agy` and sign in |
+| DeepSeek | Install Claude Code (no sign-in needed), then enter an API key in the app. Billed by usage |
 
-App dùng tài khoản đã đăng nhập trên máy, nên hạn mức và chi phí tính theo gói AI của bạn.
+The app uses the accounts signed in on your PC, so limits and costs follow your own AI plans.
 
-### Cài thủ công
+### Manual install
 
 <details>
-<summary>Dành cho người quen dùng dòng lệnh</summary>
+<summary>For people who prefer the command line</summary>
 
-| Phần mềm | Dùng để | Cài bằng PowerShell |
+| Software | Used for | Install from PowerShell |
 |---|---|---|
-| Git | Tải mã nguồn | `winget install Git.Git` |
-| Node.js 22.19 trở lên | Chạy app | `winget install OpenJS.NodeJS.LTS` |
-| Bun | Cài thư viện, build | `winget install Oven-sh.Bun` |
-| FFmpeg | Xử lý video, âm thanh | `winget install Gyan.FFmpeg` |
-| Google Chrome | Xem trước, xuất phim | `winget install Google.Chrome` |
+| Git | Getting the source | `winget install Git.Git` |
+| Node.js 22.19 or later | Running the app | `winget install OpenJS.NodeJS.LTS` |
+| Bun | Libraries and build | `winget install Oven-sh.Bun` |
+| FFmpeg | Video and audio | `winget install Gyan.FFmpeg` |
+| Google Chrome | Preview and export | `winget install Google.Chrome` |
 
-Mở một cửa sổ PowerShell **mới** sau khi cài các phần mềm trên, rồi chạy:
+Open a **new** PowerShell window after installing these, then run:
 
 ```powershell
 git clone https://github.com/LOC-DEV71/Youtube-Studio-Agents.git
@@ -98,11 +101,11 @@ cd ..
 & ".\Youtube Create.exe"
 ```
 
-Muốn chạy trong trình duyệt và xem nhật ký lỗi, dùng `.\chay-studio.bat`. App mở tại `http://127.0.0.1:5190`.
+To run it in a browser and see the error log, use `.\chay-studio.bat`. The app opens at `http://127.0.0.1:5190`.
 
 </details>
 
-### Giọng đọc miễn phí Kokoro (tùy chọn)
+### Free Kokoro narration (optional)
 
 ```powershell
 winget install astral-sh.uv
@@ -110,89 +113,89 @@ uv venv giong-doc
 uv pip install --python giong-doc kokoro-onnx soundfile
 ```
 
-Kokoro chưa đọc được tiếng Việt. Phim tiếng Việt hãy dùng ElevenLabs.
+Kokoro does not read Vietnamese. Use ElevenLabs for Vietnamese films.
 
-## Làm phim đầu tiên
+## Your first film
 
-1. Mở **Cài đặt**, chọn AI và giọng đọc.
-2. Vào **Ý tưởng**, kể phim bạn muốn làm. Ví dụ: *"Phim 2 phút về một ngày ở thời tiền sử, kiểu cắt giấy"*.
-3. Ưng kịch bản thì bấm **Làm thành phim**.
-4. Trong **Studio**, xem phim lớn dần từng cảnh. Muốn sửa thì nhắn cho AI bằng lời thường.
-5. Xuất video, rồi xem lại ở **Video đã xong**.
+1. Open **Settings** (*Cài đặt*) and choose an AI and a voice.
+2. Go to **Ideas** (*Ý tưởng*) and describe the film. For example: *"A 2-minute film in English about a day in the Stone Age, in a paper-cut style."*
+3. When you like the script, press **Make this a film** (*Làm thành phim*).
+4. In **Studio**, watch the film grow scene by scene. Ask for changes in plain words.
+5. Export it, then find it under **Finished videos** (*Video đã xong*).
 
-Cách dùng từng trang nằm trong [HUONG-DAN.md](HUONG-DAN.md).
+The [user guide](GUIDE.md) covers every page.
 
-## Cấu hình
+## Configuration
 
-Mọi khóa được nhập trong trang **Cài đặt** của app, không cần sửa mã nguồn. Tất cả đều tùy chọn, cần gì thì cài nấy.
+Keys are entered on the app's **Settings** page; there is no code to edit. Everything here is optional, so set up only what you need.
 
-| Mục trong Cài đặt | Dịch vụ | Mở link để lấy | Rồi làm gì trong app |
+| Settings tab | Service | Where to get it | Then, in the app |
 |---|---|---|---|
-| **Trợ lý AI** | DeepSeek | [Tạo khóa API](https://platform.deepseek.com/api_keys) · [Nạp tiền](https://platform.deepseek.com/top_up) | Dán khóa |
-| **Ảnh và video** | Google Flow | [Mở Flow](https://labs.google/fx/tools/flow) · [Tiện ích Claude in Chrome](https://claude.com/chrome) | Nhập email của hồ sơ Chrome đã đăng nhập Flow |
-| **Ảnh và video** | Freesound | [Mở Freesound](https://freesound.org/) | Nhập email của hồ sơ Chrome đã đăng nhập Freesound |
-| **Giọng đọc** | ElevenLabs | [Tạo khóa API](https://elevenlabs.io/app/developers/api-keys) · [Thư viện giọng](https://elevenlabs.io/app/voice-library) | Dán khóa, chọn model và giọng |
-| **Google Drive** | Google Cloud | [Tạo dự án](https://console.cloud.google.com/projectcreate) · [Bật Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) · [Publish app](https://console.cloud.google.com/auth/audience) · [Tạo client Desktop app](https://console.cloud.google.com/auth/clients) | Dán Client ID và Client secret, đăng nhập Google |
-| **YouTube** | Google Cloud | Bật [Data API](https://console.cloud.google.com/apis/library/youtube.googleapis.com) · [Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com) · [Reporting API](https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com) | Thêm từng kênh, dùng chung mã với Google Drive |
-| **Khóa app** | Gmail | [Tạo mật khẩu ứng dụng](https://myaccount.google.com/apppasswords) (cần bật xác minh 2 bước) | Dán vào để lấy lại mật khẩu qua Gmail |
+| **AI assistant** (*Trợ lý AI*) | DeepSeek | [Create an API key](https://platform.deepseek.com/api_keys) · [Top up](https://platform.deepseek.com/top_up) | Paste the key |
+| **Pictures and video** (*Ảnh và video*) | Google Flow | [Open Flow](https://labs.google/fx/tools/flow) · [Claude in Chrome extension](https://claude.com/chrome) | Enter the email of the Chrome profile signed in to Flow |
+| **Pictures and video** (*Ảnh và video*) | Freesound | [Open Freesound](https://freesound.org/) | Enter the email of the Chrome profile signed in to Freesound |
+| **Narration** (*Giọng đọc*) | ElevenLabs | [Create an API key](https://elevenlabs.io/app/developers/api-keys) · [Voice library](https://elevenlabs.io/app/voice-library) | Paste the key, then choose a model and voice |
+| **Google Drive** | Google Cloud | [Create a project](https://console.cloud.google.com/projectcreate) · [Enable Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com) · [Publish the app](https://console.cloud.google.com/auth/audience) · [Create a Desktop app client](https://console.cloud.google.com/auth/clients) | Paste the Client ID and Client secret, then sign in |
+| **YouTube** | Google Cloud | Enable the [Data API](https://console.cloud.google.com/apis/library/youtube.googleapis.com) · [Analytics API](https://console.cloud.google.com/apis/library/youtubeanalytics.googleapis.com) · [Reporting API](https://console.cloud.google.com/apis/library/youtubereporting.googleapis.com) | Add each channel. Uses the same client as Google Drive |
+| **App lock** (*Khóa app*) | Gmail | [Create an app password](https://myaccount.google.com/apppasswords) (needs 2-Step Verification) | Paste it to allow password recovery by email |
 
-Các bước chi tiết cho Google nằm trong [HUONG-DAN.md](HUONG-DAN.md#kết-nối-google-drive-và-youtube).
+The guide has the [Google steps in full](GUIDE.md#connect-google-drive-and-youtube).
 
-**Điều khiển từ xa** cần một máy chủ riêng có SSH và tên miền HTTPS. Phần này phải tự cài, chưa có hướng dẫn.
+**Remote control** needs your own server with SSH and an HTTPS domain. You have to set it up yourself; there is no guide for it yet.
 
-### Quyền riêng tư
+### Privacy
 
-- Phim, cuộc chat và cài đặt nằm trên máy bạn, khóa nằm trong `%USERPROFILE%\.studio-lam-phim`. Tất cả đều không thuộc repo.
-- App không gửi thống kê sử dụng về HeyGen hay tác giả.
-- Nội dung bạn chat được gửi tới hãng AI bạn chọn. Dịch vụ khác chỉ được gọi khi bạn dùng tới.
-- Các trợ lý AI chạy lệnh thật trên máy. Chỉ mở những phim bạn tin nguồn gốc.
+- Films, chats and settings stay on your PC. Keys are kept in `%USERPROFILE%\.studio-lam-phim`. None of them are part of this repository.
+- The app sends no usage statistics to HeyGen or to the author.
+- What you write in a chat goes to the AI provider you chose. Other services are contacted only when you use them.
+- The assistants run real commands on your PC. Only open films from sources you trust.
 
-## Xử lý sự cố
+## Troubleshooting
 
-| Hiện tượng | Cách xử lý |
+| Problem | What to do |
 |---|---|
-| Không nhận ra lệnh `bun`, `node` hoặc `ffmpeg` | Đóng PowerShell rồi mở cửa sổ mới |
-| `bun run build` báo lỗi | Chạy lại `bun install` trong thư mục `hyperframes`, rồi build lại |
-| `CAI-DAT.bat` báo chưa có winget | Cài **App Installer** trong Microsoft Store rồi chạy lại |
-| App không mở | Chạy `chay-studio.bat` để đọc lỗi. Kiểm tra cổng 5190 có bị chương trình khác chiếm không |
-| AI báo chưa đăng nhập | Mở PowerShell, chạy `claude`, `codex` hoặc `agy` và đăng nhập lại |
-| Google báo `access_denied` | Trong Google Auth Platform, chuyển ứng dụng sang **Publish app** |
-| Google báo `redirect_uri_mismatch` | Tạo lại OAuth client, chọn loại **Desktop app** |
-| Biểu đồ YouTube còn trống | YouTube đếm chậm 2 đến 3 ngày. Số bấm thumbnail có sau khi nối kênh 1 đến 2 ngày |
-| Quên mật khẩu khóa app | Xóa `lock.json` trong `%USERPROFILE%\.studio-lam-phim` |
+| `bun`, `node` or `ffmpeg` is not recognised | Close PowerShell and open a new window |
+| `bun run build` fails | Run `bun install` again inside `hyperframes`, then build again |
+| `INSTALL.bat` says winget is missing | Install **App Installer** from the Microsoft Store and run it again |
+| The app does not open | Run `chay-studio.bat` to read the error, and check that nothing else is using port 5190 |
+| An AI says it is not signed in | Run `claude`, `codex` or `agy` in PowerShell and sign in again |
+| Google shows `access_denied` | Press **Publish app** in Google Auth Platform |
+| Google shows `redirect_uri_mismatch` | Create the OAuth client again as a **Desktop app** |
+| YouTube charts are empty | YouTube counts 2 to 3 days late. Thumbnail figures start 1 to 2 days after connecting |
+| Forgotten app-lock password | Delete `lock.json` in `%USERPROFILE%\.studio-lam-phim` |
 
-## Dành cho người phát triển
+## Development
 
 ```text
 Youtube-Studio-Agents
-├─ CAI-DAT.bat, cai-dat.ps1     Bộ cài một lần bấm
-├─ chay-studio.bat              Chạy app trong trình duyệt
+├─ INSTALL.bat, install.ps1     One-click installer
+├─ chay-studio.bat              Runs the app in a browser
 ├─ hyperframes
-│  ├─ app-windows               Cửa sổ Windows (C#, WebView2)
+│  ├─ app-windows               Windows app (C#, WebView2)
 │  ├─ packages/studio
-│  │  ├─ vite.agent*            Máy chủ: AI, Drive, YouTube, khóa app
-│  │  ├─ src/components/agent   Giao diện các trang
-│  │  └─ src/i18n/vi.txt        Bản dịch tiếng Việt
-│  ├─ registry, skills          Khối dựng sẵn và kỹ năng của HyperFrames
-│  └─ packages/*                Lõi, trình phát, bộ xuất phim
-├─ tien-ich                     Kỹ năng làm phim thêm cho AI
-└─ khuon-mat                    Mô hình nhận khuôn mặt
+│  │  ├─ vite.agent*            Server: AI, Drive, YouTube, app lock
+│  │  ├─ src/components/agent   The app's pages
+│  │  └─ src/i18n/vi.txt        Vietnamese translation
+│  ├─ registry, skills          HyperFrames blocks and skills
+│  └─ packages/*                Core, player and renderer
+├─ tien-ich                     Extra film-making skills for the AIs
+└─ khuon-mat                    Face recognition models
 ```
 
-Kiểm tra trước khi gửi thay đổi, chạy trong `hyperframes\packages\studio`:
+Before sending a change, run this in `hyperframes\packages\studio`:
 
 ```powershell
 bun x tsc --noEmit
 bun x vitest run vite.agent src/components/agent src/i18n src/styles
 ```
 
-Sửa giao diện thì app tự cập nhật. Sửa `vite.agent*` thì máy chủ khởi động lại, đừng làm khi AI đang chạy.
-Báo lỗi tại [Issues](https://github.com/LOC-DEV71/Youtube-Studio-Agents/issues), kèm các bước gặp lỗi. Nhớ xóa khóa và email khỏi ảnh chụp.
+Interface edits show up at once. Editing `vite.agent*` restarts the server, so avoid it while an AI is working.
+Report problems in [Issues](https://github.com/LOC-DEV71/Youtube-Studio-Agents/issues) with the steps to reproduce them, and remove keys and email addresses from screenshots.
 
-## Giấy phép và ghi công
+## License and credits
 
-Phát hành theo [Apache License 2.0](LICENSE), dựa trên [HyperFrames](https://github.com/heygen-com/hyperframes) của HeyGen (commit `43b7246`).
+Released under the [Apache License 2.0](LICENSE). Based on [HyperFrames](https://github.com/heygen-com/hyperframes) by HeyGen (commit `43b7246`).
 
-Những thay đổi chính: giao diện tiếng Việt, các trang và trợ lý kể trên, app Windows, chạy không cần tài khoản HeyGen, lược bỏ tài liệu và bộ kiểm thử hồi quy của bản gốc.
+Main changes: a Vietnamese interface, the pages and assistants described above, a Windows app, no HeyGen account required, and the original documentation and regression suite left out.
 
-Đây không phải sản phẩm chính thức của HeyGen. Thành phần của bên thứ ba giữ giấy phép riêng, xem [CREDITS.md](hyperframes/CREDITS.md) và các file giấy phép đi kèm. Tên và logo của các hãng thuộc về chủ sở hữu.
+This is not an official HeyGen product. Third-party components keep their own licences; see [CREDITS.md](hyperframes/CREDITS.md) and the licence files beside them. Product names and logos belong to their owners.

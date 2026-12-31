@@ -1,6 +1,8 @@
 # Hướng dẫn sử dụng
 
-Cách cài nằm trong [README](README.md). Trang này nói cách dùng app hằng ngày.
+[Read in English](GUIDE.md)
+
+Cách cài nằm trong [README](README.vi.md). Trang này nói cách dùng app hằng ngày.
 
 - [Mở và tắt app](#mở-và-tắt-app)
 - [Các trang](#các-trang)
